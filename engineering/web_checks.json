@@ -1,0 +1,53 @@
+{
+  "glb_load_and_animation": {
+    "scenes": [
+      [
+        "01_Assembly",
+        188,
+        "20.96"
+      ],
+      [
+        "02_Differential",
+        113,
+        "17.96"
+      ],
+      [
+        "03_Nut_M8",
+        101,
+        "17.96"
+      ],
+      [
+        "04_Egg",
+        101,
+        "17.96"
+      ],
+      [
+        "05_Tennis_ball",
+        101,
+        "17.96"
+      ],
+      [
+        "06_Bottle_500ml",
+        101,
+        "17.96"
+      ],
+      [
+        "07_Offset_ball",
+        115,
+        "17.96"
+      ]
+    ],
+    "downloads": 32
+  },
+  "videos": {
+    "decoded": 8,
+    "container": "MP4",
+    "encoder": "H.264",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "demo_seconds": 55
+  },
+  "browser": "pending",
+  "pages": "pending"
+}

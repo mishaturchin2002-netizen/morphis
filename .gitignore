@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pending.mp4
+*.tmp
+*.log
+.env*
+node_modules/
+screenshots/

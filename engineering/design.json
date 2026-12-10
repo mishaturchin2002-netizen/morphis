@@ -1,0 +1,26 @@
+{
+  "parts": 189,
+  "unchanged_brep": 182,
+  "changed": [
+    "GuardBoltFL",
+    "GuardBoltFR",
+    "GuardFront",
+    "GuardBoltRL",
+    "GuardBoltRR",
+    "GuardRear",
+    "MountAdapter"
+  ],
+  "bounds_open_mm": [
+    204.81471927968653,
+    192.57795167522812,
+    341.0297392431958
+  ],
+  "shell_volume_mm3": 142013.09280493052,
+  "edge_breaks_mm": {
+    "adapter": 0.75,
+    "cover_mouth": [
+      71072.109,
+      70940.984
+    ]
+  }
+}

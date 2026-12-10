@@ -1,0 +1,21 @@
+{
+  "animation_force_limits_N": {
+    "Egg": 61.0
+  },
+  "bottle": {
+    "actuator_setpoint_N": 152,
+    "qualification_minimum_friction": 0.8,
+    "qualification_minimum_tendon_efficiency": 0.8,
+    "design_upward_acceleration_m_s2": 0.5,
+    "design_load_factor": 1.5,
+    "mass_kg": 0.54
+  },
+  "egg": {
+    "actuator_setpoint_N": 61,
+    "provisional_measured_force_ceiling_N": 63,
+    "slow_zone_speed_mm_s": 0.5,
+    "actuation_stop_budget_ms": 60,
+    "sensor_error_budget_N": 1.0,
+    "mass_kg": 0.065
+  }
+}

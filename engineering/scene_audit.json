@@ -1,0 +1,119 @@
+{
+  "01_Assembly": {
+    "CAD_parts": 189,
+    "rigid_part_meshes": 189,
+    "cords_with_shape_keys": 0,
+    "exact_pose_frames": [],
+    "visual_intersections": []
+  },
+  "02_Differential": {
+    "CAD_parts": 189,
+    "rigid_part_meshes": 186,
+    "cords_with_shape_keys": 3,
+    "exact_pose_frames": [
+      1,
+      32,
+      103,
+      140,
+      201
+    ],
+    "visual_intersections": [],
+    "guard_frames": 62,
+    "guard_conservative_clearance_mm": 3.8
+  },
+  "03_Nut_M8": {
+    "CAD_parts": 189,
+    "rigid_part_meshes": 186,
+    "cords_with_shape_keys": 3,
+    "exact_pose_frames": [
+      1,
+      41,
+      88,
+      108,
+      131,
+      155,
+      175,
+      211
+    ],
+    "visual_intersections": [],
+    "visual_mesh_frames": 77,
+    "guard_frames": 62,
+    "guard_conservative_clearance_mm": 3.8
+  },
+  "04_Egg": {
+    "CAD_parts": 189,
+    "rigid_part_meshes": 186,
+    "cords_with_shape_keys": 3,
+    "exact_pose_frames": [
+      1,
+      41,
+      88,
+      108,
+      131,
+      155,
+      175,
+      211
+    ],
+    "visual_intersections": [],
+    "visual_mesh_frames": 77,
+    "guard_frames": 62,
+    "guard_conservative_clearance_mm": 3.8
+  },
+  "05_Tennis_ball": {
+    "CAD_parts": 189,
+    "rigid_part_meshes": 186,
+    "cords_with_shape_keys": 3,
+    "exact_pose_frames": [
+      1,
+      41,
+      88,
+      108,
+      131,
+      155,
+      175,
+      211
+    ],
+    "visual_intersections": [],
+    "visual_mesh_frames": 77,
+    "guard_frames": 62,
+    "guard_conservative_clearance_mm": 3.8
+  },
+  "06_Bottle_500ml": {
+    "CAD_parts": 189,
+    "rigid_part_meshes": 186,
+    "cords_with_shape_keys": 3,
+    "exact_pose_frames": [
+      1,
+      41,
+      88,
+      108,
+      131,
+      155,
+      175,
+      211
+    ],
+    "visual_intersections": [],
+    "visual_mesh_frames": 77,
+    "guard_frames": 62,
+    "guard_conservative_clearance_mm": 3.8
+  },
+  "07_Offset_ball": {
+    "CAD_parts": 189,
+    "rigid_part_meshes": 186,
+    "cords_with_shape_keys": 3,
+    "exact_pose_frames": [
+      1,
+      41,
+      88,
+      108,
+      131,
+      155,
+      175,
+      211
+    ],
+    "visual_intersections": [],
+    "visual_mesh_frames": 77,
+    "guard_frames": 62,
+    "guard_conservative_clearance_mm": 3.8
+  }
+}

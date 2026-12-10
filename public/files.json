@@ -1,0 +1,165 @@
+{
+  "repository": "https://github.com/mishaturchin2002-netizen/morphis",
+  "files": [
+    [
+      "Модель FreeCAD",
+      "docs/MORPHIS_FINAL.FCStd",
+      1198142
+    ],
+    [
+      "Нейтральная CAD-сборка STEP",
+      "docs/MORPHIS_FINAL.step",
+      3079911
+    ],
+    [
+      "Исходные сцены Blender",
+      "docs/MORPHIS_FINAL.blend",
+      7685074
+    ],
+    [
+      "Инженерная записка",
+      "docs/Engineering.md",
+      4895
+    ],
+    [
+      "Схема распределения хода",
+      "docs/Transmission_R1.webp",
+      62550
+    ],
+    [
+      "Схема дифференциала",
+      "docs/Differential.webp",
+      110414
+    ],
+    [
+      "Схема смещённого захвата",
+      "docs/Offset.webp",
+      151576
+    ],
+    [
+      "Кинематические траектории",
+      "engineering/trajectory.csv",
+      241037
+    ],
+    [
+      "Параметры удержания бутылки",
+      "engineering/holding_sensitivity.csv",
+      7333
+    ],
+    [
+      "Исходные результаты расчёта",
+      "engineering/release_calculation.json",
+      2263
+    ],
+    [
+      "Кинематические проверки",
+      "engineering/motion_audit.json",
+      3085
+    ],
+    [
+      "Проверки финальных сцен",
+      "engineering/scene_audit.json",
+      2357
+    ],
+    [
+      "Геометрическая проверка",
+      "engineering/audit_static.json",
+      197
+    ],
+    [
+      "Скрипт экспорта GLB",
+      "scripts/export_models.py",
+      1322
+    ],
+    [
+      "Скрипт доработки корпуса",
+      "docs/morphis_cad.py",
+      4736
+    ],
+    [
+      "Скрипт подготовки Blender-сцен",
+      "docs/morphis_blender.py",
+      4700
+    ],
+    [
+      "Скрипт проверки анимаций",
+      "docs/audit_blender.py",
+      7957
+    ],
+    [
+      "Общий ролик FINAL_POLISHED",
+      "public/media/demo.mp4",
+      2355966
+    ],
+    [
+      "GLB · Assembly",
+      "models/01_Assembly.glb",
+      6311076
+    ],
+    [
+      "Видео · Assembly",
+      "public/media/01_Assembly.mp4",
+      1400103
+    ],
+    [
+      "GLB · Differential",
+      "models/02_Differential.glb",
+      7242636
+    ],
+    [
+      "Видео · Differential",
+      "public/media/02_Differential.mp4",
+      843648
+    ],
+    [
+      "GLB · Nut M8",
+      "models/03_Nut_M8.glb",
+      7254272
+    ],
+    [
+      "Видео · Nut M8",
+      "public/media/03_Nut_M8.mp4",
+      1455628
+    ],
+    [
+      "GLB · Egg",
+      "models/04_Egg.glb",
+      7290472
+    ],
+    [
+      "Видео · Egg",
+      "public/media/04_Egg.mp4",
+      1447776
+    ],
+    [
+      "GLB · Tennis ball",
+      "models/05_Tennis_ball.glb",
+      7365672
+    ],
+    [
+      "Видео · Tennis ball",
+      "public/media/05_Tennis_ball.mp4",
+      1340476
+    ],
+    [
+      "GLB · Bottle 500ml",
+      "models/06_Bottle_500ml.glb",
+      7297720
+    ],
+    [
+      "Видео · Bottle 500ml",
+      "public/media/06_Bottle_500ml.mp4",
+      754098
+    ],
+    [
+      "GLB · Offset ball",
+      "models/07_Offset_ball.glb",
+      7582524
+    ],
+    [
+      "Видео · Offset ball",
+      "public/media/07_Offset_ball.mp4",
+      1608005
+    ]
+  ]
+}

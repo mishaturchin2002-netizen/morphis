@@ -1,0 +1,6 @@
+*.step -text
+*.FCStd binary
+*.blend binary
+*.glb binary
+*.webp binary
+*.mp4 binary

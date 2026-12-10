@@ -1,0 +1,69 @@
+{
+  "01_Assembly": {
+    "bytes": 6311076,
+    "nodes": 190,
+    "channels": {
+      "translation": 188
+    }
+  },
+  "02_Differential": {
+    "bytes": 7242636,
+    "nodes": 190,
+    "channels": {
+      "translation": 73,
+      "scale": 5,
+      "rotation": 32,
+      "weights": 3
+    }
+  },
+  "03_Nut_M8": {
+    "bytes": 7254272,
+    "nodes": 193,
+    "channels": {
+      "translation": 75,
+      "scale": 5,
+      "rotation": 18,
+      "weights": 3
+    }
+  },
+  "04_Egg": {
+    "bytes": 7290472,
+    "nodes": 193,
+    "channels": {
+      "translation": 75,
+      "scale": 5,
+      "rotation": 18,
+      "weights": 3
+    }
+  },
+  "05_Tennis_ball": {
+    "bytes": 7365672,
+    "nodes": 194,
+    "channels": {
+      "translation": 75,
+      "scale": 5,
+      "rotation": 18,
+      "weights": 3
+    }
+  },
+  "06_Bottle_500ml": {
+    "bytes": 7297720,
+    "nodes": 194,
+    "channels": {
+      "translation": 75,
+      "scale": 5,
+      "rotation": 18,
+      "weights": 3
+    }
+  },
+  "07_Offset_ball": {
+    "bytes": 7582524,
+    "nodes": 194,
+    "channels": {
+      "translation": 75,
+      "scale": 5,
+      "rotation": 32,
+      "weights": 3
+    }
+  }
+}

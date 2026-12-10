@@ -1,0 +1,11 @@
+{
+  "feature_count": 189,
+  "step_solids": 231,
+  "invalid": [],
+  "fixture_free_service_paths": 20,
+  "service_withdrawal_hits": [],
+  "foot_to_upright_gaps_mm": [
+    0.0,
+    0.0
+  ]
+}

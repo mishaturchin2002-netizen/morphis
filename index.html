@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Инженерный цифровой прототип адаптивного трёхпальцевого захвата. Интерактивная модель, кинематика и расчёты.">
+<meta name="theme-color" content="#151b22">
+<title>MORPHIS — адаптивный универсальный захват</title>
+<link rel="stylesheet" href="./src/site.css">
+<script type="importmap">{"imports":{"three":"./public/vendor/three/three.module.js"}}</script>
+<script type="module" src="./src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="header"><div class="wrap bar"><a class="brand" href="#main" aria-label="MORPHIS, начало">M<span>:</span> MORPHIS</a><nav aria-label="Основная навигация"><a href="#viewer">3D-модель</a><a href="#mechanism">Механизм</a><a href="#engineering">Расчёты</a><a href="#downloads">Документы</a></nav></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="wrap hero-layout">
+<div class="hero-copy">
+<p class="eyebrow"><span></span> Время инженеров · 2026</p>
+<h1 id="hero-title">MORPHIS<span>.</span></h1>
+<p class="hero-sub">Адаптивный универсальный захват</p>
+<p class="lead">Один привод распределяет ход между тремя пальцами. При контакте одного пальца остальные продолжают движение и подстраиваются под предмет.</p>
+<div class="actions"><a class="button primary" href="#viewer">Открыть 3D <span aria-hidden="true">↗</span></a><a class="button" href="#downloads">Документация</a><a class="textlink" href="#repository" data-repo-link>GitHub ↗</a></div>
+</div>
+<figure class="hero-figure"><div class="gridfield"></div><img src="./public/media/hero.webp" alt="Финальная сборка MORPHIS с графитовым кожухом и раскрытыми пальцами" fetchpriority="high">
+<figcaption><span>Утверждённая CAD-сборка</span><span>MORPHIS_FINAL</span></figcaption></figure>
+</div>
+<div class="wrap specs"><div><b>3 × 2</b><span>пальца × звена</span></div><div><b>120°</b><span>шаг пальцев</span></div><div><b>1</b><span>линейный привод</span></div><div><b>6</b><span>пассивных шарниров</span></div></div>
+</section>
+
+<section id="viewer" class="section wrap">
+<div class="section-head"><p class="eyebrow">Интерактивная демонстрация</p><h2>Захват в движении</h2><p>Воспроизведение рассчитанных траекторий. Перенос предметов задан в анимации. Контактная динамика и силы в браузере не рассчитываются.</p></div>
+<div class="viewer">
+<div class="viewer-top"><label>Сценарий <select id="scenario" aria-label="Сценарий"></select></label><label>Вид <select id="display-mode" aria-label="Режим отображения"><option value="whole">Сборка</option><option value="open">Кожух снят</option><option value="inside">Внутренний механизм</option></select></label><button id="fullscreen" disabled>Во весь экран</button></div>
+<div id="stage" class="stage"><img id="fallback" src="./public/media/poster.webp" loading="lazy" alt="Сборка MORPHIS_FINAL"><button class="button primary" id="activate">Загрузить интерактивную 3D-модель</button><div id="viewport"></div><p id="viewer-status" class="viewer-status" role="status"></p></div>
+<div class="viewer-footer"><div class="transport"><button id="play" disabled>Пуск</button><button id="restart" disabled>В начало</button><label class="repeat"><input id="repeat" type="checkbox" checked> Повтор</label><label>Темп <select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><label>Камера <select id="camera"><option value="iso">Изометрия</option><option value="front">Спереди</option><option value="top">Сверху</option><option value="side">Сбоку</option></select></label><button id="reset" disabled>Сброс камеры</button></div>
+<div class="time"><label for="timeline">Время</label><input id="timeline" type="range" min="0" max="1" step="0.01" value="0" disabled><output id="time-readout" for="timeline">0,00 с</output></div>
+<p class="micro">Мышь: вращение, колесо для масштаба, правая кнопка для сдвига. Сенсорный экран: один палец для вращения, два для масштаба и сдвига.</p></div></div>
+</section>
+
+<section id="mechanism" class="section wrap">
+<div class="section-head"><p class="eyebrow">Конструкция</p><h2>Один привод. Три ветви.</h2><p>Силовой тракт проходит через измерительно-упругий узел. Два коромысла распределяют ход между тросами, которые приводят в движение шарнирные пальцы.</p></div>
+<div class="explainer"><figure><img id="part-image" src="./public/media/cutaway.webp" alt="Частичный разрез корпуса" loading="lazy"><figcaption id="part-caption">Частичный разрез кожуха · MORPHIS_FINAL</figcaption></figure><div><div id="part-buttons" class="part-buttons" aria-label="Узлы конструкции"></div><p id="part-description" aria-live="polite"></p><a class="textlink" id="highlight" href="#viewer">Выделить узел в 3D ↗</a></div></div>
+<div class="section-head compact-head"><p class="eyebrow">Принцип действия</p><h3>Как ход доходит до пальцев</h3></div>
+<ol class="flow"><li><b>Привод и упругий узел</b><p>Шток перемещается, тензодатчик измеряет общую силу, а последовательная пружина деформируется под нагрузкой.</p></li><li><b>Первичное коромысло</b><p>Плечи 44 и 22 мм делят ход между пальцем № 2 и второй ступенью.</p></li><li><b>Вторичное коромысло</b><p>Два плеча по 29 мм передают ход пальцам № 1 и № 3. Тросы поворачивают звенья через шкивы.</p></li><li><b>Контакт и раскрытие</b><p>При раннем контакте одной ветви другие могут продолжать движение. Управление ограничивает общую силу, а при ослаблении тросов пальцы раскрываются пружинами.</p></li></ol>
+<aside class="technical"><strong>Смещённый мяч</strong><p>При смещении на +11/−6 мм в расчётной системе XY пальцы вступают в контакт в порядке № 1 → № 3 → № 2. Расчётный выбор тросов при охвате составляет 7,93 / 11,20 / 10,17 мм для № 1 / № 2 / № 3. Синхронный привод жёстко связывает движение пальцев, а коромысла допускают разный ход ветвей.</p></aside>
+</section>
+
+<section id="scenarios" class="section section-tint"><div class="wrap">
+<div class="section-head"><p class="eyebrow">Универсальность</p><h2>Пять сценариев захвата</h2><p>Размеры и массы относятся к расчётным образцам. Во всех сценариях используется одна конструкция.</p></div>
+<div id="case-list" class="case-list"></div>
+<div class="section-head compact-head"><h3>Видео демонстрации</h3><p>Ролики показывают прежний корпус FINAL_RELEASE / FINAL_POLISHED. Окончательный корпус MORPHIS_FINAL представлен на рендерах и в 3D.</p></div>
+<div id="media-list" class="media-list"></div>
+</div></section>
+
+<section id="engineering" class="section wrap">
+<div class="section-head"><p class="eyebrow">Инженерные расчёты</p><h2>Усилие, ход, допущения</h2><p>Активное усилие системы и контактные силы рассматриваются раздельно. Данные ниже относятся к квазистатической модели с сохранённой геометрией контакта.</p></div>
+<div class="metrics"><div><b>14,48 мм</b><span>максимальный расчётный ход</span></div><div><b>4,52 мм</b><span>запас на втягивание</span></div><div><b>62,9 Н</b><span>расчётный пик на приводе для яйца</span></div></div>
+<div class="engineering-grid"><div><h3>Бутылка 0,5 л</h3><p>При массе 0,54 кг, ускорении 0,5 м/с² и коэффициенте запаса 1,5 требуется 8,35 Н удержания. Выбери рассчитанную точку исходной таблицы для уставки 152 Н.</p>
+<div class="calculator"><label>Коэффициент трения μ <select id="mu"></select></label><label>Передача натяжения η <select id="eta"></select></label><p id="calc-result" role="status">Загрузка расчётной таблицы…</p><svg id="hold-graph" role="img" aria-label="Расчётное удержание бутылки и порог 8,35 ньютона" viewBox="0 0 550 220"></svg><small>Используются только рассчитанные значения. Пунктир показывает требование 8,35 Н.</small></div></div>
+<div><h3>Силовая цепь</h3><dl class="definitions"><dt>Усилие привода</dt><dd>Суммарная измеряемая сила на входе механизма. Для бутылки уставка равна 152 Н.</dd><dt>Натяжение ветви</dt><dd>Продольная сила отдельного троса после распределения хода и потерь.</dd><dt>Контактная реакция</dt><dd>Нормальная сила на накладке, зависит от геометрии и положения пальца.</dd><dt>Удержание</dt><dd>Предельная нагрузка, которую накладки могут компенсировать трением в принятой модели.</dd></dl>
+<h3>Деликатный захват</h3><p>Для яйца уставка 61 Н дополняется расчётным выбегом 0,9 Н и погрешностью 1 Н. При передаче 80% нормальная реакция в выбранной точке составляет до 0,355 Н на палец. Прочность скорлупы требует стендовой проверки.</p></div></div>
+<aside class="technical"><strong>Когда отключается питание</strong><p>Для L16-30-150-12-S паспортный предел при движении равен 200 Н, порог обратного хода — 102 Н. Уставка бутылки 152 Н выше этого порога. Пассивное удержание при обесточивании в демонстрацию не заложено. Паспортный рабочий цикл серии — 20%. <a href="https://www.actuonix.com/l16-30-150-12-s">Данные производителя ↗</a></p></aside>
+<div class="validation"><h3>Что проверено</h3><p>В MORPHIS_FINAL из 189 компонентов геометрически сохранены 182, включая пальцы, накладки и тросы. Проверены 20 положений при снятии кожуха. В Blender проверены сцены и по 77 кадров пяти сценариев захвата. Испытания физического экземпляра, ресурс и безопасное усилие на яйце не подтверждены.</p></div>
+</section>
+
+<section id="production" class="section wrap"><div class="section-head"><p class="eyebrow">Изготовление</p><h2>Материалы и сборка</h2><p>Предварительный выбор для будущего образца. На модель кожуха, тросы и управляющий контур требуется технологическая проверка и уточнение сметы.</p></div>
+<dl class="materials"><div><dt>Корпус, кожух и адаптер</dt><dd>Разъёмную оболочку можно изготовить из инженерного пластика. Несущий адаптер и траверсы — отдельные металлические детали.</dd></div><div><dt>Пальцы, коромысла, оси</dt><dd>Силовые звенья и коромысла предполагаются металлическими, оси и крепёж — стальными. Проверка жёсткости и посадок входит в будущий стендовый этап.</dd></div><div><dt>Тросы и возврат</dt><dd>Оболочки ведут тросы к шкивам. Рабочий радиус изгиба оболочки в модели 22 мм. Пружины обеспечивают раскрытие при ослаблении тросов.</dd></div><div><dt>Накладки и управление</dt><dd>Мягкий эластомер подбирается испытанием трения. Линейный привод L16 и отдельный тензодатчик используются в контуре ограничения усилия.</dd></div></dl></section>
+
+<section id="comparison" class="section wrap"><div class="section-head"><p class="eyebrow">Сравнение архитектур</p><h2>Подходы к адаптации</h2><p>Сопоставление принципов по открытой документации. Данные о ресурсе и усилиях приведённых решений напрямую не сопоставлялись.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Решение</th><th>Кинематика</th><th>Принцип адаптации</th></tr></thead><tbody id="comparison-body"></tbody></table></div></section>
+
+<section id="downloads" class="section section-tint"><div class="wrap"><div class="section-head"><p class="eyebrow">Документация</p><h2>Файлы проекта</h2><p>Инженерная основа соответствует MORPHIS_FINAL. Конкурсная презентация будет добавлена после утверждения.</p></div><div id="file-list" class="file-list"></div></div></section>
+</main>
+<footer class="footer" id="repository"><div class="wrap footer-grid"><div><a class="brand" href="#main">M<span>:</span> MORPHIS</a><p>Команда «Физика головного мозга»<br>МАОУ «СОШ №40»</p></div><div><strong>Время инженеров — 2026</strong><p>Машиностроение и технологии<br>Кейс «Универсальный захват»</p></div><div><strong>Репозиторий</strong><p id="repo-state">Локальная версия сайта. Ссылка на репозиторий появится после публикации.</p></div></div></footer>
+</body></html>
+
