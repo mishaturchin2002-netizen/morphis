@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 366" role="img"><title>Порядок контакта со смещённым мячом</title>
+<rect width="700" height="366" fill="#101f2c"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="32" y="43" fill="#c4dce7" font-size="24" text-anchor="start">Порядок контакта со смещённым мячом</text>
+<text x="31" y="84" fill="#c4dce7" font-size="16" text-anchor="start">Н на приводе</text>
+<path d="M 99 275.0 H 635" stroke="#385466"/>
+<text x="83" y="280.0" fill="#c4dce7" font-size="14" text-anchor="end">0</text>
+<path d="M 99 234.25 H 635" stroke="#385466"/>
+<text x="83" y="239.25" fill="#c4dce7" font-size="14" text-anchor="end">15</text>
+<path d="M 99 193.5 H 635" stroke="#385466"/>
+<text x="83" y="198.5" fill="#c4dce7" font-size="14" text-anchor="end">30</text>
+<path d="M 99 152.75 H 635" stroke="#385466"/>
+<text x="83" y="157.75" fill="#c4dce7" font-size="14" text-anchor="end">45</text>
+<path d="M 99 112.0 H 635" stroke="#385466"/>
+<text x="83" y="117.0" fill="#c4dce7" font-size="14" text-anchor="end">60</text>
+<text x="99.0" y="299" fill="#c4dce7" font-size="14" text-anchor="middle"></text>
+<text x="233.0" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">№ 1</text>
+<text x="367.0" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">№ 3</text>
+<text x="501.0" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">№ 2</text>
+<text x="635.0" y="299" fill="#c4dce7" font-size="14" text-anchor="middle"></text>
+<path d="M 233.0 275.0 V 222.03" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="233.0" cy="222.03" r="4.5" fill="#f79462"/>
+<path d="M 367.0 275.0 V 174.48" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="367.0" cy="174.48" r="4.5" fill="#f79462"/>
+<path d="M 501.0 275.0 V 158.18" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="501.0" cy="158.18" r="4.5" fill="#f79462"/>
+<text x="366" y="337" fill="#c4dce7" font-size="14" text-anchor="middle">Номер пальца в порядке контакта</text>
+</g></svg>

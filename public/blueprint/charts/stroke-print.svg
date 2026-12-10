@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 366" role="img"><title>Максимальный ход привода</title>
+<rect width="700" height="366" fill="#ffffff"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="32" y="43" fill="#223644" font-size="24" text-anchor="start">Максимальный ход привода</text>
+<text x="31" y="84" fill="#223644" font-size="16" text-anchor="start">мм</text>
+<path d="M 99 275.0 H 635" stroke="#bdcad1"/>
+<text x="83" y="280.0" fill="#223644" font-size="14" text-anchor="end">0</text>
+<path d="M 99 234.25 H 635" stroke="#bdcad1"/>
+<text x="83" y="239.25" fill="#223644" font-size="14" text-anchor="end">4</text>
+<path d="M 99 193.5 H 635" stroke="#bdcad1"/>
+<text x="83" y="198.5" fill="#223644" font-size="14" text-anchor="end">8</text>
+<path d="M 99 152.75 H 635" stroke="#bdcad1"/>
+<text x="83" y="157.75" fill="#223644" font-size="14" text-anchor="end">12</text>
+<path d="M 99 112.0 H 635" stroke="#bdcad1"/>
+<text x="83" y="117.0" fill="#223644" font-size="14" text-anchor="end">16</text>
+<text x="99.0" y="299" fill="#223644" font-size="14" text-anchor="middle"></text>
+<text x="188.33" y="299" fill="#223644" font-size="14" text-anchor="middle">Гайка</text>
+<text x="277.67" y="299" fill="#223644" font-size="14" text-anchor="middle">Яйцо</text>
+<text x="367.0" y="299" fill="#223644" font-size="14" text-anchor="middle">Мяч</text>
+<text x="456.33" y="299" fill="#223644" font-size="14" text-anchor="middle">Бутылка</text>
+<text x="545.67" y="299" fill="#223644" font-size="14" text-anchor="middle">Смещение</text>
+<text x="635.0" y="299" fill="#223644" font-size="14" text-anchor="middle"></text>
+<path d="M 188.33 275.0 V 127.45" stroke="#b64b20" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="188.33" cy="127.45" r="4.5" fill="#b64b20"/>
+<path d="M 277.67 275.0 V 144.51" stroke="#b64b20" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="277.67" cy="144.51" r="4.5" fill="#b64b20"/>
+<path d="M 367.0 275.0 V 137.86" stroke="#b64b20" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="367.0" cy="137.86" r="4.5" fill="#b64b20"/>
+<path d="M 456.33 275.0 V 141.18" stroke="#b64b20" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="456.33" cy="141.18" r="4.5" fill="#b64b20"/>
+<path d="M 545.67 275.0 V 144.94" stroke="#b64b20" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="545.67" cy="144.94" r="4.5" fill="#b64b20"/>
+<text x="366" y="337" fill="#223644" font-size="14" text-anchor="middle">Расчётный образец</text>
+</g></svg>

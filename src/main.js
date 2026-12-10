@@ -15,6 +15,22 @@ const make=(tag,text,cls)=>{
 const fmt=(n,d=2)=>Number(n).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
 const scenario=get('scenario');
 scenario.append(...scenarios.map(s=>option(s.id,s.name)));
+const viewerPart=get('viewer-part');
+for(const [name,pattern] of [
+  ['Кожух и адаптер',parts[0][3]],['Привод',parts[1][3]],['Дифференциал',parts[4][3]+'|'+parts[5][3]],
+  ['Тросовая передача',parts[7][3]],['Шарнирные пальцы',parts[8][3]],
+  ['Возвратные пружины',parts[9][3]],['Контактные накладки',parts[10][3]],
+]) viewerPart.add(option(pattern,name));
+const scenarioNotes={
+  '01_Assembly':'Монтажный адаптер и половины кожуха отходят от собранного механизма.',
+  '02_Differential':'Шток через упругую ступень перемещает коромысла и ползуны.',
+};
+function describeScenario() {
+  const spec=scenarios.find(s=>s.id===scenario.value);
+  get('scenario-note').textContent=spec.text??scenarioNotes[spec.id];
+}
+describeScenario();
+
 let viewer;
 let initialization;
 let selectedNode=0;
@@ -41,15 +57,24 @@ async function activate() {
 
 async function openScene(id,clear) {
   scenario.value=id;
-  if(clear) highlightPattern=null;
+  describeScenario();
+  if(clear) { highlightPattern=null; viewerPart.value=''; get('hide-part').checked=false; get('hide-part').disabled=true; }
   const v=await activate();
   if(!v || scenario.value!==id)return;
-  v.highlight(highlightPattern);
+  v.highlight(highlightPattern, get('hide-part').checked ? viewerPart.value : null);
   await v.load(id);
 }
 
 launch.addEventListener('click',()=>openScene(scenario.value,false));
 scenario.addEventListener('change',()=>openScene(scenario.value,true));
+function showPart(){
+  highlightPattern=viewerPart.value||null;
+  get('hide-part').disabled=!highlightPattern;
+  if(!highlightPattern) get('hide-part').checked=false;
+  viewer?.highlight(highlightPattern,get('hide-part').checked?highlightPattern:null);
+}
+viewerPart.addEventListener('change',showPart);
+get('hide-part').addEventListener('change',showPart);
 
 function describe(index){
   selectedNode=index;
@@ -69,6 +94,9 @@ for(const [i,[name]] of parts.entries()){
 describe(0);
 get('highlight').addEventListener('click',()=>{
   highlightPattern=parts[selectedNode][3];
+  viewerPart.value='';
+  get('hide-part').checked=false;
+  get('hide-part').disabled=true;
   get('display-mode').value=selectedNode===0?'whole':'open';
   openScene(selectedNode===0?'01_Assembly':'02_Differential',false);
 });

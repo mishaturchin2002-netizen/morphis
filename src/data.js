@@ -24,7 +24,7 @@ export const comparisons=[
  ['MORPHIS','Один привод, три двухзвенных пальца','Две рычажные ступени и разный ход тросов'],
  ['Обычный двухпальцевый захват','Две губки; сравнивается базовая параллельная схема','Симметричное смыкание по заданной траектории'],
  ['Robotiq 2F-85','Два двухзвенных пальца','Недоприводная адаптация; раскрытие до 85 мм','https://assets.robotiq.com/website-assets/support_documents/document/2F-85_2F-140_UR_PDF_20210623.pdf'],
- ['Robotiq 3-Finger','Три шарнирных пальца','Четыре режима конфигурации захвата','https://robotiq.com/products/adaptive-grippers'],
+ ['Robotiq 3-Finger','Три шарнирных пальца','Четыре режима конфигурации захвата','https://s3.amazonaws.com/com-robotiq-website-prod-assets/website-assets/support_documents/document/3-Finger_PDF_20210617.pdf'],
  ['Yale OpenHand Model T','Один привод и четыре пальца с гибкими шарнирами','Шкивный дифференциал','https://www.eng.yale.edu/grablab/openhand/model_t.html'],
  ['OnRobot 3FG15','Три пальца, внутренний и внешний охват','Центрирование детали, регулируемое усилие','https://onrobot.com/en/products/3fg15-finger-gripper'],
  ['Festo DHAS','Податливые пальцы','Упругая деформация с эффектом Fin Ray','https://media.festo.com/media/204225_documentation.pdf'],

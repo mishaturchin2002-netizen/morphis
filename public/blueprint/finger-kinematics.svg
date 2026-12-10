@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 432" role="img" aria-labelledby="title">
+<title id="title">Условная схема шкивов и моментов двухзвенного пальца</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#ffa77a" d="M0 0l8 4-8 4z"/></marker></defs>
+<rect width="700" height="432" fill="#101f2c"/>
+<g stroke="#294456" stroke-width="1"><path d="M30 80h640M30 140h640M30 200h640M30 260h640M30 320h640M30 380h640M100 35v365M200 35v365M300 35v365M400 35v365M500 35v365M600 35v365"/></g>
+<path d="M147 157 332 234 497 193" fill="none" stroke="#425b6d" stroke-width="30" stroke-linecap="round"/>
+<g stroke="#acd8ec" fill="#172938" stroke-width="3"><circle cx="147" cy="157" r="39"/><circle cx="332" cy="234" r="27"/></g>
+<g fill="#acd8ec"><circle cx="147" cy="157" r="5"/><circle cx="332" cy="234" r="5"/></g>
+<g stroke="#ffa77a" fill="none" stroke-width="3" marker-end="url(#arrow)">
+<path d="M312 216 181 115 68 115"/><path d="M497 193v-74"/><path d="M106 168a43 43 0 0 0 65 27"/>
+</g>
+<g stroke="#acd8ec" stroke-width="1.5"><path d="M147 157v-39m185 116v-27m-174 11 162 67m23 9 153-39"/></g>
+<g fill="#eef5f8" font-family="Segoe UI,Arial,sans-serif" font-size="21">
+<text x="30" y="55">Трос и шарнирный палец</text><text x="65" y="101">Натяжение T</text>
+<text x="69" y="229">Момент M</text><text x="173" y="149">r₁ = 10 мм</text><text x="358" y="237">r₂ = 7 мм</text>
+<text x="190" y="273">44 мм</text><text x="399" y="302">40 мм</text><text x="511" y="132">Реакция N</text>
+<text x="30" y="391" font-size="18">Условная геометрия. Углы и направления сил зависят от позы.</text>
+</g>
+</svg>

@@ -43,7 +43,7 @@ export function createViewer(scenarios, initialHighlight) {
   const loader=new GLTFLoader();
   const clock=new THREE.Clock();
   const highlightMaterial=new THREE.MeshStandardMaterial({color:0xf99d56,emissive:0xb34a19,emissiveIntensity:.26,roughness:.39});
-  let root,mixer,action,duration=0,time=0,token=0,playing=false,selected=initialHighlight,allocated;
+  let root,mixer,action,duration=0,time=0,token=0,playing=false,selected=initialHighlight,concealed,allocated;
   let target=new THREE.Vector3();
   let radius=.25;
   let dirty=true;
@@ -72,9 +72,10 @@ export function createViewer(scenarios, initialHighlight) {
     if (!root) return;
     const mode=find('display-mode').value;
     const pattern=selected?new RegExp(selected,'i'):null;
+    const hidden=concealed?new RegExp(concealed,'i'):null;
     root.traverse(o=>{
       const cad=o.userData.cad_name || o.name;
-      o.visible=!((mode!=='whole'&&shell.test(cad))||(mode==='inside'&&frameParts.test(cad)));
+      o.visible=!((mode!=='whole'&&shell.test(cad))||(mode==='inside'&&frameParts.test(cad))||(hidden&&hidden.test(cad)));
       if (!o.isMesh) return;
       o.userData.originalMaterial??=o.material;
       o.material=pattern&&pattern.test(cad)?highlightMaterial:o.userData.originalMaterial;
@@ -151,6 +152,7 @@ export function createViewer(scenarios, initialHighlight) {
     style();
     play.disabled=range.disabled=find('restart').disabled=find('reset').disabled=false;
     find('fullscreen').disabled=!stage.requestFullscreen;
+    find('viewer-part').disabled=false;
   }
 
   play.addEventListener('click',()=>{
@@ -187,5 +189,5 @@ export function createViewer(scenarios, initialHighlight) {
     controls.update();
     if(dirty){renderer.render(world,view);dirty=false;}
   });
-  return {load,highlight(pattern){selected=pattern;style();}};
+  return {load,highlight(pattern,hidden){selected=pattern;concealed=hidden;style();}};
 }

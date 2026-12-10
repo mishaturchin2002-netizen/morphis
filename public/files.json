@@ -17,6 +17,41 @@
       7685074
     ],
     [
+      "Оглавление документации",
+      "docs/Index.md",
+      1379
+    ],
+    [
+      "Механика захвата",
+      "docs/Physics.md",
+      2745
+    ],
+    [
+      "Методика силового расчёта",
+      "docs/Force_Analysis.md",
+      2371
+    ],
+    [
+      "Воспроизведение расчётов",
+      "docs/Reproduction.md",
+      3190
+    ],
+    [
+      "QR-код сайта",
+      "docs/MORPHIS_QR.png",
+      1181
+    ],
+    [
+      "Фирменный знак SVG",
+      "public/blueprint/logo.svg",
+      540
+    ],
+    [
+      "Favicon ICO",
+      "public/blueprint/favicon.ico",
+      5547
+    ],
+    [
       "Инженерная записка",
       "docs/Engineering.md",
       4895

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 366" role="img"><title>Удержание бутылки</title>
+<rect width="700" height="366" fill="#101f2c"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="32" y="43" fill="#c4dce7" font-size="24" text-anchor="start">Удержание бутылки</text>
+<text x="31" y="84" fill="#c4dce7" font-size="16" text-anchor="start">Н</text>
+<text x="170" y="83" fill="#f79462" font-size="14" text-anchor="start">η = 70%</text>
+<text x="308" y="83" fill="#8acfee" font-size="14" text-anchor="start">η = 80%</text>
+<text x="446" y="83" fill="#eee78d" font-size="14" text-anchor="start">η = 90%</text>
+<path d="M 99 275.0 H 635" stroke="#385466"/>
+<text x="83" y="280.0" fill="#c4dce7" font-size="14" text-anchor="end">0</text>
+<path d="M 99 234.25 H 635" stroke="#385466"/>
+<text x="83" y="239.25" fill="#c4dce7" font-size="14" text-anchor="end">4</text>
+<path d="M 99 193.5 H 635" stroke="#385466"/>
+<text x="83" y="198.5" fill="#c4dce7" font-size="14" text-anchor="end">8</text>
+<path d="M 99 152.75 H 635" stroke="#385466"/>
+<text x="83" y="157.75" fill="#c4dce7" font-size="14" text-anchor="end">12</text>
+<path d="M 99 112.0 H 635" stroke="#385466"/>
+<text x="83" y="117.0" fill="#c4dce7" font-size="14" text-anchor="end">16</text>
+<text x="99.0" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">0,35</text>
+<text x="245.18" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">0,5</text>
+<text x="391.36" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">0,65</text>
+<text x="537.55" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">0,8</text>
+<text x="635.0" y="299" fill="#c4dce7" font-size="14" text-anchor="middle">0,9</text>
+<path d="M 99 189.92 H 635" stroke="#c4dce7" stroke-dasharray="7 5"/>
+<text x="634" y="182.92" fill="#c4dce7" font-size="13" text-anchor="end">Требуется 8,35 Н</text>
+<path d="M 99.0 275.0 V 240.35" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="99.0" cy="240.35" r="4.5" fill="#f79462"/>
+<path d="M 245.18 275.0 V 225.51" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="245.18" cy="225.51" r="4.5" fill="#f79462"/>
+<path d="M 391.36 275.0 V 210.66" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="391.36" cy="210.66" r="4.5" fill="#f79462"/>
+<path d="M 440.09 275.0 V 205.71" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="440.09" cy="205.71" r="4.5" fill="#f79462"/>
+<path d="M 488.82 275.0 V 200.76" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="488.82" cy="200.76" r="4.5" fill="#f79462"/>
+<path d="M 537.55 275.0 V 195.81" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="537.55" cy="195.81" r="4.5" fill="#f79462"/>
+<path d="M 635.0 275.0 V 185.91" stroke="#f79462" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="635.0" cy="185.91" r="4.5" fill="#f79462"/>
+<path d="M 99.0 275.0 V 233.33" stroke="#8acfee" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="99.0" cy="233.33" r="4.5" fill="#8acfee"/>
+<path d="M 245.18 275.0 V 215.47" stroke="#8acfee" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="245.18" cy="215.47" r="4.5" fill="#8acfee"/>
+<path d="M 391.36 275.0 V 197.61" stroke="#8acfee" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="391.36" cy="197.61" r="4.5" fill="#8acfee"/>
+<path d="M 440.09 275.0 V 191.66" stroke="#8acfee" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="440.09" cy="191.66" r="4.5" fill="#8acfee"/>
+<path d="M 488.82 275.0 V 185.71" stroke="#8acfee" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="488.82" cy="185.71" r="4.5" fill="#8acfee"/>
+<path d="M 537.55 275.0 V 179.75" stroke="#8acfee" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="537.55" cy="179.75" r="4.5" fill="#8acfee"/>
+<path d="M 635.0 275.0 V 167.85" stroke="#8acfee" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="635.0" cy="167.85" r="4.5" fill="#8acfee"/>
+<path d="M 99.0 275.0 V 226.04" stroke="#eee78d" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="99.0" cy="226.04" r="4.5" fill="#eee78d"/>
+<path d="M 245.18 275.0 V 205.05" stroke="#eee78d" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="245.18" cy="205.05" r="4.5" fill="#eee78d"/>
+<path d="M 391.36 275.0 V 184.07" stroke="#eee78d" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="391.36" cy="184.07" r="4.5" fill="#eee78d"/>
+<path d="M 440.09 275.0 V 177.07" stroke="#eee78d" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="440.09" cy="177.07" r="4.5" fill="#eee78d"/>
+<path d="M 488.82 275.0 V 170.08" stroke="#eee78d" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="488.82" cy="170.08" r="4.5" fill="#eee78d"/>
+<path d="M 537.55 275.0 V 163.08" stroke="#eee78d" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="537.55" cy="163.08" r="4.5" fill="#eee78d"/>
+<path d="M 635.0 275.0 V 149.09" stroke="#eee78d" stroke-opacity=".32" stroke-width="2"/>
+<circle cx="635.0" cy="149.09" r="4.5" fill="#eee78d"/>
+<text x="366" y="337" fill="#c4dce7" font-size="14" text-anchor="middle">Коэффициент трения μ</text>
+</g></svg>

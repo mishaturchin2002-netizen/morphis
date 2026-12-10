@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 366" role="img"><title>Оценка пика на приводе</title>
+<rect width="700" height="366" fill="#ffffff"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="32" y="43" fill="#223644" font-size="24" text-anchor="start">Оценка пика на приводе</text>
+<text x="31" y="84" fill="#223644" font-size="16" text-anchor="start">Н</text>
+<path d="M 99 275.0 H 635" stroke="#bdcad1"/>
+<text x="83" y="280.0" fill="#223644" font-size="14" text-anchor="end">62</text>
+<path d="M 99 220.67 H 635" stroke="#bdcad1"/>
+<text x="83" y="225.67" fill="#223644" font-size="14" text-anchor="end">63</text>
+<path d="M 99 166.33 H 635" stroke="#bdcad1"/>
+<text x="83" y="171.33" fill="#223644" font-size="14" text-anchor="end">64</text>
+<path d="M 99 112.0 H 635" stroke="#bdcad1"/>
+<text x="83" y="117.0" fill="#223644" font-size="14" text-anchor="end">65</text>
+<text x="99.0" y="299" fill="#223644" font-size="14" text-anchor="middle">0</text>
+<text x="188.33" y="299" fill="#223644" font-size="14" text-anchor="middle">20</text>
+<text x="277.67" y="299" fill="#223644" font-size="14" text-anchor="middle">40</text>
+<text x="367.0" y="299" fill="#223644" font-size="14" text-anchor="middle">60</text>
+<text x="456.33" y="299" fill="#223644" font-size="14" text-anchor="middle">80</text>
+<text x="545.67" y="299" fill="#223644" font-size="14" text-anchor="middle">100</text>
+<text x="635.0" y="299" fill="#223644" font-size="14" text-anchor="middle">120</text>
+<polyline points="99.0,275.0 188.33,258.7 277.67,242.4 367.0,226.1 456.33,209.8 545.67,193.5 635.0,177.2" fill="none" stroke="#b64b20" stroke-width="3"/>
+<circle cx="99.0" cy="275.0" r="4.5" fill="#b64b20"/>
+<circle cx="188.33" cy="258.7" r="4.5" fill="#b64b20"/>
+<circle cx="277.67" cy="242.4" r="4.5" fill="#b64b20"/>
+<circle cx="367.0" cy="226.1" r="4.5" fill="#b64b20"/>
+<circle cx="456.33" cy="209.8" r="4.5" fill="#b64b20"/>
+<circle cx="545.67" cy="193.5" r="4.5" fill="#b64b20"/>
+<circle cx="635.0" cy="177.2" r="4.5" fill="#b64b20"/>
+<text x="366" y="337" fill="#223644" font-size="14" text-anchor="middle">Задержка, мс</text>
+</g></svg>

@@ -9,7 +9,7 @@ const browser=await chromium.launch({executablePath:executable,headless:true,chr
 const failures=[];
 const checks={scenarios:[],links:0,videos:0};
 const project=fileURLToPath(new URL('../',import.meta.url));
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.json':'application/json','.csv':'text/csv','.mp4':'video/mp4','.glb':'model/gltf-binary'};
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.json':'application/json','.csv':'text/csv','.mp4':'video/mp4','.glb':'model/gltf-binary','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.jpg':'image/jpeg'};
 async function offlinePage(options){
  const ctx=await browser.newContext(options);
  await ctx.route('**/*',async route=>{
@@ -38,6 +38,20 @@ page.on('pageerror',e=>failures.push(e.message));
 page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(url))requestErrors.push(r.status()+': '+r.url());});
 try {
  await page.goto(url,{waitUntil:'networkidle'});
+ const icon=page.locator('link[rel="icon"][type="image/svg+xml"]');
+ const iconURL=await icon.evaluate(el=>el.href);
+ assert.equal(await page.evaluate(async href=>(await fetch(href)).status,iconURL),200);
+ await page.locator('#revision').selectOption('3');
+ assert.match(await page.locator('#revision-view').textContent(),/341,03 мм/);
+ await page.locator('#revision').selectOption('4');
+ assert.match(await page.locator('#egg-result').textContent(),/62,90 Н/);
+ await page.locator('#egg-calculator [name="delay"]').fill('100');
+ assert.match(await page.locator('#egg-result').textContent(),/63,50 Н/);
+ await page.locator('#differential-demo input').fill('8');
+ await page.locator('#differential-demo select').selectOption('0');
+ assert.match(await page.locator('#differential-demo p').first().textContent(),/4,0 мм.*10,0 мм.*10,0 мм/);
+ assert.equal(await page.locator('#drawings figure').count(),18);
+ assert.equal(await page.locator('#research-charts figure').count(),6);
  const dir=new URL('../screenshots/',import.meta.url);
  await mkdir(dir,{recursive:true});
  await page.screenshot({path:resolve(decodeURIComponent(dir.pathname).replace(/^\/(?=[a-zA-Z]:)/,''),'01_Desktop.png')});
@@ -77,6 +91,10 @@ try {
    checks.scenarios.push(slug);
  }
  await page.locator('#display-mode').selectOption('open');
+ await page.locator('#viewer-part').selectOption({label:'Контактные накладки'});
+ await page.locator('#hide-part').check();
+ await page.locator('#hide-part').uncheck();
+ await page.locator('#viewer-part').selectOption('');
  await page.locator('#camera').selectOption('front');
  await page.locator('#speed').selectOption('.5');
  await page.locator('#reset').click();
@@ -95,6 +113,11 @@ try {
  mobile.on('pageerror',e=>failures.push(e.message));
  await mobile.goto(url,{waitUntil:'networkidle'});
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile document overflow');
+ await mobile.locator('#menu-toggle').tap();
+ assert(await mobile.locator('#nav').isVisible());
+ await mobile.locator('#nav a[href="#viewer"]').tap();
+ assert(!(await mobile.locator('#nav').isVisible()));
+ await mobile.evaluate(()=>scrollTo(0,0));
  await mobile.screenshot({path:resolve(decodeURIComponent(dir.pathname).replace(/^\/(?=[a-zA-Z]:)/,''),'04_Mobile.png')});
  await mobile.locator('#activate').tap();
  await mobile.locator('#viewer #play:enabled').waitFor({timeout:30000});
