@@ -48,6 +48,29 @@
     "fps": 24,
     "demo_seconds": 55
   },
-  "browser": "pending",
-  "pages": "pending"
+  "browser": {
+    "tested_url": "https://mishaturchin2002-netizen.github.io/morphis/",
+    "webgl_canvas": true,
+    "scenario_timelines_checked": 7,
+    "play_and_pause": true,
+    "cover_mode": "open",
+    "download_links_in_page": 32,
+    "video_elements": 8,
+    "calculator": {
+      "eta_0_7_newtons": 7.77,
+      "eta_0_8_newtons": 9.35
+    },
+    "mobile": {
+      "viewport_css_pixels": 390,
+      "document_width_css_pixels": 375,
+      "viewer_width_css_pixels": 349,
+      "canvas": true
+    }
+  },
+  "pages": {
+    "public_url": "https://mishaturchin2002-netizen.github.io/morphis/",
+    "source": "main / (root)",
+    "initial_deployment": "success",
+    "run": "https://github.com/mishaturchin2002-netizen/morphis/actions/runs/48542585888"
+  }
 }
