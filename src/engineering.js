@@ -130,7 +130,9 @@ egg.addEventListener('submit', event => event.preventDefault());
 updateEgg();
 
 const force = get('force-demo');
-force.innerHTML = `<label class="demo-control">Коэффициент трения μ <input type="range" min="0" max="1" step=".05" value=".8"></label>
+force.innerHTML = `<label class="demo-control">Трение μ <input id="demo-mu" type="range" min="0" max="1" step=".05" value=".8"><output for="demo-mu"></output></label>
+<label class="demo-control">Масса <input id="demo-mass" type="range" min=".05" max="1" step=".01" value=".54"><output for="demo-mass"></output></label>
+<label class="demo-control">Суммарное прижатие ΣN <input id="demo-normal" type="range" min="0" max="40" step=".1" value="12"><output for="demo-normal"></output></label>
 <svg class="demo-svg" role="img" aria-label="Две условные накладки, нормальные реакции, трение и вес" viewBox="0 0 440 208">
 <defs><marker id="force-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
 <path d="M 105 80 h 30 v 76 h -30 z M 305 80 h 30 v 76 h -30 z" fill="#536e82"/>
@@ -139,16 +141,26 @@ force.innerHTML = `<label class="demo-control">Коэффициент трени
 <path d="M 95 114 h 82 M 345 114 h -82" stroke="#acd8ec"/>
 <path d="M 220 120 v 71" stroke="#ffa77a"/>
 <path id="friction-arrows" stroke="#acd8ec"/>
-</g><g fill="#eef5f8" font-size="15"><text x="89" y="100">N</text><text x="340" y="100">N</text><text x="231" y="186">mg</text><text x="35" y="29">↑ Трение</text></g>
-</svg><p aria-live="polite"></p>`;
-const mu = force.querySelector('input');
+</g><g fill="#eef5f8" font-size="15"><text x="89" y="100">N</text><text x="340" y="100">N</text><text x="231" y="186">mg</text><text x="35" y="29">↑ Предел трения</text></g>
+</svg><p id="demo-forces" aria-live="polite"></p>
+<small>Учебная схема: горизонтальные реакции, подъём с ускорением 0,5 м/с², коэффициент запаса 1,5. ΣN — сумма сил на накладках, не усилие привода. Реальные точки MORPHIS — в калькуляторе бутылки выше.</small>`;
+const forceInputs = ['demo-mu', 'demo-mass', 'demo-normal'].map(get);
 function updateForce() {
-  const length = Number(mu.value) * 80;
-  const arrows = force.querySelector('#friction-arrows');
-  arrows.setAttribute('d', length ? `M 145 151 v -${length} M 295 151 v -${length}` : '');
-  force.querySelector('p').textContent = 'μ = ' + fmt(mu.value, 2) + '. Предел трения равен ' + fmt(mu.value, 2) + ' × N на каждом показанном контакте. Плоская учебная схема.';
+  const [mu, mass, normal] = forceInputs.map(input => input.valueAsNumber);
+  const available = mu * normal;
+  const required = 1.5 * mass * (9.81 + 0.5);
+  const margin = available - required;
+  const [muLabel, massLabel, normalLabel] = force.querySelectorAll('output');
+  muLabel.value = fmt(mu, 2);
+  massLabel.value = fmt(mass, 2) + ' кг';
+  normalLabel.value = fmt(normal, 1) + ' Н';
+  const length = available > 0 ? Math.min(85, 10 + available * 2) : 0;
+  force.querySelector('#friction-arrows').setAttribute('d', length ? `M 145 151 v -${length} M 295 151 v -${length}` : '');
+  const balance = Math.abs(margin) < 0.005 ? 'На границе по модели' :
+    (margin > 0 ? 'Запас ' : 'Не хватает ') + fmt(Math.abs(margin), 2) + ' Н';
+  get('demo-forces').textContent = `Доступно: ${fmt(available, 2)} Н · Нужно: ${fmt(required, 2)} Н · ${balance}.`;
 }
-mu.addEventListener('input', updateForce);
+forceInputs.forEach(input => input.addEventListener('input', updateForce));
 updateForce();
 
 const diff = get('differential-demo');
