@@ -6,6 +6,7 @@ const find = id => document.getElementById(id);
 const directions = {iso:[1.3,.72,1.55],front:[0,.12,2],side:[2,.12,0],top:[0,2,.001]};
 const shell = /^(GuardFront|GuardRear|GuardBolt|MountAdapter|AdapterBolt)/i;
 const frameParts = /^Tower/i;
+const cadName = object => object.userData.cad_name || object.name.replace(/\.\d{3}$/, '');
 
 export function createViewer(scenarios, initialHighlight) {
   const stage=find('stage');
@@ -40,6 +41,31 @@ export function createViewer(scenarios, initialHighlight) {
   const fill=new THREE.DirectionalLight(0x90b2ee,2.1);
   fill.position.set(-1.7,.7,-1.5);
   world.add(key,fill);
+  const raycaster=new THREE.Raycaster();
+  let press;
+  const canvas=renderer.domElement;
+  canvas.addEventListener('pointerdown',event=>{
+    press=event.isPrimary && event.button===0 ? [event.clientX,event.clientY] : null;
+  });
+  canvas.addEventListener('pointercancel',()=>{press=null;});
+  canvas.addEventListener('pointerup',event=>{
+    const start=press;
+    press=null;
+    if (!root || viewport.hidden || !start || Math.hypot(event.clientX-start[0],event.clientY-start[1])>5) return;
+    const rect=canvas.getBoundingClientRect();
+    raycaster.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2),view);
+    for (const hit of raycaster.intersectObject(root,true)) {
+      let cad;
+      let visible=true;
+      for (let obj=hit.object;obj;obj=obj.parent) {
+        visible=visible && obj.visible;
+        cad ||= obj.userData.cad_name || (/_RunningTendon(?:\.\d{3})?$/.test(obj.name) ? cadName(obj) : null);
+      }
+      if (!visible) continue;
+      if (cad) document.dispatchEvent(new CustomEvent('morphis:cad-picked',{detail:cad}));
+      break;
+    }
+  });
   const loader=new GLTFLoader();
   const clock=new THREE.Clock();
   const highlightMaterial=new THREE.MeshStandardMaterial({color:0xf99d56,emissive:0xb34a19,emissiveIntensity:.26,roughness:.39});
@@ -74,7 +100,7 @@ export function createViewer(scenarios, initialHighlight) {
     const pattern=selected?new RegExp(selected,'i'):null;
     const hidden=concealed?new RegExp(concealed,'i'):null;
     root.traverse(o=>{
-      const cad=o.userData.cad_name || o.name;
+      const cad=cadName(o);
       o.visible=!((mode!=='whole'&&shell.test(cad))||(mode==='inside'&&frameParts.test(cad))||(hidden&&hidden.test(cad)));
       if (!o.isMesh) return;
       o.userData.originalMaterial??=o.material;

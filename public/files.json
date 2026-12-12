@@ -19,7 +19,27 @@
     [
       "Оглавление документации",
       "docs/Index.md",
-      1379
+      2636
+    ],
+    [
+      "Ведомость CAD · 189 объектов",
+      "public/dossier/cad-bom.csv",
+      8565
+    ],
+    [
+      "Исходная таблица сметы",
+      "public/dossier/cost-inputs.csv",
+      3063
+    ],
+    [
+      "Наглядная схема сил на бутылке",
+      "public/dossier/bottle-forces.svg",
+      1953
+    ],
+    [
+      "Сборка с позиционными номерами",
+      "public/dossier/assembly-numbered.webp",
+      65810
     ],
     [
       "Механика захвата",

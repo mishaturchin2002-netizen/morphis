@@ -75,6 +75,22 @@ function showPart(){
 }
 viewerPart.addEventListener('change',showPart);
 get('hide-part').addEventListener('change',showPart);
+document.addEventListener('morphis:atlas-show',event=>{
+  const {name,pattern,enclosed}=event.detail;
+  viewerPart.querySelector('[data-atlas]')?.remove();
+  const atlasOption=option(pattern,'Атлас · '+name);
+  atlasOption.dataset.atlas='';
+  viewerPart.add(atlasOption);
+  viewerPart.value=pattern;
+  get('hide-part').checked=false;
+  get('hide-part').disabled=false;
+  get('atlas-picked').hidden=true;
+  highlightPattern=pattern;
+  get('display-mode').value=enclosed?'whole':'open';
+  openScene(enclosed?'01_Assembly':'02_Differential',false);
+});
+scenario.addEventListener('change',()=>{ get('atlas-picked').hidden=true; });
+
 
 function describe(index){
   selectedNode=index;

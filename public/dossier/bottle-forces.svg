@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img">
+<title>Упрощённая диаграмма удержания бутылки</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#165978"/></marker><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#aa4b22"/></marker></defs>
+<rect width="1120" height="540" fill="white"/>
+<g fill="#132d40" font-family="Segoe UI, Arial, sans-serif">
+<text x="50" y="60" font-size="34" font-weight="700">Удержание бутылки · 0,54 кг</text>
+<path d="M182 401h130q12 0 12-12V238q0-23-21-39l-28-22v-32h-56v32l-30 22q-20 16-20 39v151q0 12 13 12Z" fill="#e4f1f6" stroke="#4e7890" stroke-width="3"/>
+<g fill="#657d87"><rect x="100" y="254" width="49" height="91" rx="4"/><rect x="342" y="254" width="49" height="91" rx="4"/></g>
+<g stroke="#165978" stroke-width="4" fill="none" marker-end="url(#b)"><path d="M130 287h78"/><path d="M360 287h-76"/><path d="M158 290v-94"/><path d="M331 290v-94"/></g>
+<path d="M248 306v110" stroke="#aa4b22" stroke-width="4" marker-end="url(#a)"/>
+<text x="220" y="455" font-size="22">mg ≈ 5,30 Н</text>
+<text x="73" y="175" font-size="20">Трение ↑</text><text x="379" y="280" font-size="20">N</text>
+<text x="499" y="181" font-size="27" font-weight="700">Требуется 8,35 Н</text>
+<text x="499" y="218" font-size="22">1,5 × 0,54 × (9,81 + 0,50)</text>
+<text x="499" y="279" font-size="23">9,35 Н · при η = 80%, μ = 0,80</text>
+<text x="499" y="319" font-size="23">7,77 Н · при η = 70%, μ = 0,80</text>
+<text x="50" y="505" font-size="20">Плоская учебная схема. Значения получены из отдельной квазистатической модели MORPHIS.</text>
+</g></svg>
