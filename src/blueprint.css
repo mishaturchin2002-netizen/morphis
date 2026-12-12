@@ -17,7 +17,7 @@ body {font-family:"Segoe UI",system-ui,sans-serif}
 .hero-copy {padding:2.4rem 1.8rem 2.25rem 0}
 .eyebrow {color:var(--blue);font-family:Consolas,monospace;letter-spacing:.12em}
 .hero-name {font-family:Consolas,monospace;font-size:.85rem;letter-spacing:.22em;color:var(--accent);margin:1.45rem 0 .4rem}
-.hero h1 {font-family:inherit;font-size:clamp(2.9rem,4.8vw,5rem);letter-spacing:-.057em;line-height:.99;margin:0}
+.hero h1 {font-family:inherit;font-size:clamp(2.65rem,4.05vw,4.55rem);letter-spacing:-.057em;line-height:.99;margin:0}
 .lead {font-size:1rem;margin:1rem 0 1.4rem}
 .hero-figure {background:#152632;border-color:var(--rule);overflow:hidden;min-height:100%;display:grid;place-items:center}
 .gridfield {inset:0;background:linear-gradient(transparent 31px,#45647955 32px),linear-gradient(90deg,transparent 31px,#45647955 32px);background-size:32px 32px;mask-image:none}
