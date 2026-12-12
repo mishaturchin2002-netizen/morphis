@@ -27,7 +27,7 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="header"><div class="wrap bar"><a class="brand" href="#main" aria-label="MORPHIS, начало"><img src="./public/blueprint/logo.svg" width="34" height="34" alt=""> MORPHIS</a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav">Разделы</button><nav id="nav" aria-label="Основная навигация">
 <a href="#about">Проект</a><a href="#mechanism">Конструкция</a><a href="#viewer">3D и видео</a>
-<a href="#engineering">Физика</a><a href="#production">Производство</a><a href="#cost">Экономика</a>
+<a href="#expert">Демонстрация</a><a href="#engineering">Физика</a><a href="#production">Производство</a><a href="#cost">Экономика</a>
 <a href="#downloads">Документы</a><a href="#presentation">Презентация</a>
 <a href="https://github.com/mishaturchin2002-netizen/morphis">GitHub ↗</a></nav></div></header>
 <main id="main">
@@ -48,6 +48,8 @@
 <div class="wrap specs"><div><b>3</b><span>пальца через 120°</span></div><div><b>6</b><span>пассивных шарниров</span></div><div><b>1</b><span>линейный привод</span></div><div><b>2</b><span>коромысла</span></div><div><b>5</b><span>сценариев захвата</span></div></div>
 </section>
 
+<section id="expert" class="section wrap expert-index"><div class="section-head"><h2>Демонстрация проекта</h2><p>Быстрые переходы для вопросов на защите.</p></div>
+<nav aria-label="Быстрый доступ для экспертов"><a href="#viewer">Финальная 3D-модель</a><a href="#mechanism">Конструкция и дифференциал</a><a href="#component-atlas">Атлас</a><a href="#scenarios">Пять сценариев</a><a href="#engineering">Расчёты</a><a href="#comparison">Аналоги</a><a href="#materials">Материалы</a><a href="#cost">Экономика</a><a href="#downloads">Документация</a></nav></section>
 <section id="about" class="section wrap">
 <div class="section-head"><h2>Один захват для разных предметов</h2><p>Смена формы, размеров и массы предмета меняет расположение контактов. Для хрупкой детали слишком большое усилие повреждает поверхность, а для тяжёлой бутылки слишком малое прижатие может привести к скольжению.</p></div>
 <div class="dossier-grid"><div><h3>Задача проекта</h3><p>Разработать цифровой адаптивный захват, который подстраивается под форму и положение предмета без замены рабочих элементов и использует один линейный привод. У некоторых жёстких захватов смена детали требует новых губок. Отдельные приводы на всех шарнирах увеличивают число исполнительных узлов и каналов управления. Промышленные адаптивные механизмы уже существуют.</p><p>Команда исследовала исходный механизм, спроектировала передачу и проверила кинематику, геометрические зазоры, расчётный ход и доступное усилие. Следующий этап — изготовление и стендовые испытания.</p></div>
@@ -76,10 +78,25 @@
 <section id="mechanism" class="section wrap">
 <div class="section-head"><p class="eyebrow">Конструкция</p><h2>Один привод. Три ветви.</h2><p>Силовой тракт проходит через измерительно-упругий узел. Два коромысла распределяют ход между тросами, которые приводят в движение шарнирные пальцы.</p></div>
 <div class="explainer"><figure><img id="part-image" src="./public/media/cutaway.webp" alt="Частичный разрез корпуса" loading="lazy"><figcaption id="part-caption">Частичный разрез кожуха · MORPHIS_FINAL</figcaption></figure><div><div id="part-buttons" class="part-buttons" aria-label="Узлы конструкции"></div><p id="part-description" aria-live="polite"></p><a class="textlink" id="highlight" href="#viewer">Выделить узел в 3D ↗</a></div></div>
-<div id="component-atlas" class="atlas"><h3>Атлас компонентов MORPHIS_FINAL</h3><p>Выберите узел, чтобы увидеть его технический ракурс и расположение. Подсветка использует обозначения финальной CAD-сборки.</p>
-<div class="atlas-grid"><div><label>Позиция <select id="atlas-select"></select></label><div id="atlas-picture" class="atlas-picture" role="img" aria-label="Технический вид выбранного узла"></div></div>
+<div id="component-atlas" class="atlas">
+<h3>Атлас компонентов MORPHIS_FINAL</h3><p>Выберите позицию или коснитесь детали на 3D-модели. Для каждого узла доступны два технических вида и пояснения к смете.</p>
+<div class="atlas-controls" aria-label="Поиск по атласу">
+<label>Поиск <input id="atlas-search" type="search" placeholder="Название, позиция или CAD-имя"></label>
+<label>Группа <select id="atlas-group"><option value="">Все группы</option></select></label>
+<label>Позиция <select id="atlas-select"></select></label>
+</div>
+<div class="atlas-paging"><button id="atlas-prev" type="button">← Предыдущая</button><button id="atlas-next" type="button">Следующая →</button><a id="atlas-address" class="textlink" href="#component-atlas">Ссылка на позицию ↗</a></div>
+<p id="atlas-no-match" role="status" hidden>По этому запросу позиции не найдены.</p>
+<div class="atlas-grid atlas-hd-grid"><div id="atlas-picture" class="atlas-hd-pictures" aria-label="Технические изображения"></div>
 <div id="atlas-detail" aria-live="polite"></div></div>
-<div class="local-links"><a id="atlas-highlight" class="button primary" href="#viewer">Показать узел в 3D ↗</a><a class="textlink" href="./public/dossier/cad-bom.csv" download>Ведомость 189 объектов ↓</a><a class="textlink" data-doc="Components.md" href="./docs/Components.md">Состав и назначение ↗</a></div></div>
+<div class="local-links"><a id="atlas-highlight" class="button primary" href="#viewer">Показать узел в 3D ↗</a><a class="textlink" href="./public/dossier/cad-bom.csv" download>Ведомость 189 объектов ↓</a><a class="textlink" data-doc="Components.md" href="./docs/Components.md">Состав и назначение ↗</a></div>
+</div>
+<dialog id="atlas-dialog" aria-labelledby="atlas-zoom-title"><div class="zoom-bar"><h3 id="atlas-zoom-title"></h3><form method="dialog"><button>Закрыть ×</button></form></div><img id="atlas-zoom-image" alt=""><a id="atlas-zoom-open" class="textlink" target="_blank" rel="noopener">Открыть оригинал ↗</a></dialog>
+<details id="bom" class="dossier-details"><summary>Интерактивная CAD-ведомость · 189 объектов</summary>
+<p>CAD-объект представляет геометрический элемент. Один привод в модели может состоять из нескольких тел, а отдельная сборочная позиция — из покупных и изготавливаемых деталей. Закупочное количество сверяют по спецификации.</p>
+<div class="atlas-controls"><label>Поиск <input id="bom-search" type="search"></label><label>Группа <select id="bom-group"><option value="">Все группы</option></select></label><label>Сортировка <select id="bom-order"><option value="">По ведомости</option><option value="name">По имени</option><option value="group">По группам</option></select></label></div>
+<p id="bom-count" role="status"></p><div id="bom-table" class="table-wrap"></div>
+<p><a class="textlink" href="./public/dossier/cad-bom.csv" download>Скачать CAD-ведомость ↓</a> · <a class="textlink" href="./public/dossier/production-bom.csv" download>Основные закупочные и изготавливаемые позиции ↓</a></p></details>
 <div class="section-head compact-head"><p class="eyebrow">Принцип действия</p><h3>Как ход доходит до пальцев</h3></div>
 <ol class="flow"><li><b>Привод и упругий узел</b><p>Шток перемещается, тензодатчик измеряет общую силу, а последовательная пружина деформируется под нагрузкой.</p></li><li><b>Первичное коромысло</b><p>Плечи 44 и 22 мм делят ход между пальцем № 2 и второй ступенью.</p></li><li><b>Вторичное коромысло</b><p>Два плеча по 29 мм передают ход пальцам № 1 и № 3. Тросы поворачивают звенья через шкивы.</p></li><li><b>Контакт и раскрытие</b><p>При раннем контакте одной ветви другие могут продолжать движение. Управление ограничивает общую силу, а при ослаблении тросов пальцы раскрываются пружинами.</p></li></ol>
 <figure class="dossier-figure"><img src="./public/dossier/drive-path.svg" alt="Путь движения от штока к пальцам и раскрытие пружинами" loading="lazy"></figure>
@@ -89,7 +106,10 @@
 
 <section id="assembly" class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>Сборка и чертежи</h2><p>Габаритные виды построены по сетке MORPHIS_FINAL. Сервисные ракурсы показывают доступ к приводу, тросам и пальцам.</p></div>
-<figure class="dossier-figure"><a href="./public/dossier/assembly-numbered.webp"><img src="./public/dossier/assembly-numbered.webp" alt="Разнесённая сборка MORPHIS_FINAL с 19 позициями" loading="lazy" width="1120" height="700"></a><figcaption>19 позиций соответствуют атласу. Половины кожуха и адаптер разнесены схематически.</figcaption></figure><div id="drawings" class="drawings"></div>
+<figure class="dossier-figure"><div class="service-image"><img src="./public/dossier/atlas-hd/service-assembly.webp" alt="Разнесённая сборка MORPHIS_FINAL и выноски 19 позиций" loading="lazy" decoding="async" width="1680" height="1160"><div id="service-markers" aria-label="Позиции на разнесённой сборке"></div></div>
+<figcaption>Выберите номер на схеме. Кожух и адаптер разнесены условно для обзора.</figcaption></figure>
+<div id="service-summary" class="contents-box" tabindex="-1" aria-live="polite"></div>
+<div id="drawings" class="drawings"></div>
 </div></section>
 
 <section id="scenarios" class="section section-tint"><div class="wrap">
@@ -135,12 +155,16 @@
 </div>
 <aside class="technical"><strong>Когда отключается питание</strong><p>Для L16-30-150-12-S паспортный предел при движении равен 200 Н, порог обратного хода — 102 Н. Уставка бутылки 152 Н выше этого порога. Пассивное удержание при обесточивании в демонстрацию не заложено. Паспортный рабочий цикл серии — 20%. <a href="https://www.actuonix.com/l16-30-150-12-s">Данные производителя ↗</a></p></aside>
 <details class="dossier-details"><summary>Схема удержания бутылки</summary><figure class="dossier-figure"><img src="./public/dossier/bottle-forces.svg" alt="Схема сил на бутылке и контрольные результаты расчёта" loading="lazy"></figure></details><div class="validation"><h3>Что проверено</h3><p>В MORPHIS_FINAL из 189 компонентов геометрически сохранены 182, включая пальцы, накладки и тросы. Проверены 20 положений при снятии кожуха. В Blender проверены сцены и по 77 кадров пяти сценариев захвата. Испытания физического экземпляра, ресурс и безопасное усилие на яйце не подтверждены.</p></div>
+<h3>Учебные модели передачи усилия</h3><p>Эти демонстраторы поясняют формулы. Результаты предшествующих расчётов по MORPHIS_FINAL находятся выше.</p><div id="physics-lab" class="lab-grid"></div>
+<h3>Проверки цифровой модели</h3><div class="atlas-controls"><label>Инструмент <select id="audit-filter"><option value="">Все проверки</option></select></label></div><div id="audit-live" class="table-wrap wide-table"></div>
 </section>
 
 <section id="electronics" class="section wrap">
 <div class="section-head"><h2>Электроника и контроль усилия</h2><p>Тензодатчик общей тяги передаёт сигнал усилителю и АЦП. Контроллер переводит отсчёты в ньютоны, сравнивает их с уставкой и отправляет команду остановки. Н-мост меняет полярность для раскрытия, а концевики ограничивают крайние положения штока.</p></div>
 <div class="dossier-grid"><figure class="dossier-figure"><img src="./public/dossier/electronics.svg" alt="Электронная архитектура" loading="lazy"></figure><figure class="dossier-figure"><img src="./public/dossier/force-limit.svg" alt="Остановка привода по достижении уставки" loading="lazy"></figure></div>
 <p>Arduino и ESP32 рассматриваются как варианты контроллера. Комплектация, тарировка датчика, время фильтрации и выбег двигателя требуют испытаний. Пружинный патрон ограничивает нарастание силы за время задержки. Для привода L16-S паспортное усилие обратного хода составляет 102 Н, рабочий цикл серии 20%. Пассивное удержание после отключения питания не подтверждено.</p><a class="textlink" data-doc="Electronics.md" href="./docs/Electronics.md">Управление, концевики и отказные режимы ↗</a>
+<div class="contents-box electronic-steps"><h3>Как контроллер останавливает захват</h3><div class="dossier-grid"><div><label>Компонент <select id="electronics-select"></select></label><p id="electronics-role" role="status"></p></div><div>
+<label>Шаг обратной связи <input id="feedback-step" type="range" min="0" max="5" step="1" value="0"></label><p id="feedback-output" role="status"></p></div></div><small>Концептуальная схема. Электроника и её задержки ещё не проверены на образце.</small></div>
 </section>
 <section id="research" class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>Как менялась конструкция</h2><p>От первого трёхпальцевого CAD-макета к финальному корпусу. Числа и результаты проверок подписаны по ревизиям.</p></div>
@@ -154,13 +178,33 @@
 <p>Съёмные половины кожуха открывают доступ к тросам и датчику для регулировки и замены деталей. При повторной сборке проверяют зазоры, крепёж и укладку проводки.</p>
 <div class="local-links"><a class="textlink" href="#materials">Выбор материалов ↗</a><a class="textlink" data-doc="Manufacturing.md" href="./docs/Manufacturing.md">Технология опытного образца ↗</a></div></section>
 
-<section id="materials" class="section section-tint"><div class="wrap"><div class="section-head"><h2>Почему выбраны эти материалы</h2><p>Предварительные материалы будущего образца. Кожух, силовые детали и контактные накладки имеют разные требования.</p></div><div class="dossier-grid"><div><label>Материал <select id="material-select"></select></label><div id="material-detail" aria-live="polite"></div></div><div class="contents-box"><h3>Один объём, разная масса</h3><p>В 100 см³ алюминия около <b>270 г</b>, в таком же объёме обычной стали около <b>785 г</b>.</p><div class="density" aria-label="Сравнение плотности алюминия и стали"><span style="--share:34.4%">Алюминий · 2,70 г/см³</span><span style="--share:100%">Сталь · 7,85 г/см³</span></div><p>Пластик подходит для кожуха. В осях и опорах нужно проверить износ, ползучесть и посадки. Сталь на всех узлах увеличила бы массу движущихся деталей.</p></div></div><a class="textlink" data-doc="Materials.md" href="./docs/Materials.md">Материалы и альтернативы ↗</a></div></section>
+<section id="materials" class="section section-tint"><div class="wrap"><div class="section-head"><h2>Почему выбраны эти материалы</h2><p>Предварительные материалы будущего образца. Кожух, силовые детали и контактные накладки имеют разные требования.</p></div><div class="dossier-grid"><div><label>Материал <select id="material-select"></select></label><div id="material-pattern" class="material-pattern" role="img" aria-label="Условная фактура"></div><small>Условное представление поверхности</small><div id="material-detail" aria-live="polite"></div></div><div class="contents-box"><h3>Один объём, разная масса</h3><p>Справочные значения плотности: 2,70 г/см³ для алюминия и 7,85 г/см³ для обычной стали. Значения зависят от сплава.</p>
+<label>Объём <input id="density-volume" type="range" min="10" max="300" value="100" step="5"><output id="density-output"></output></label><div class="density" aria-label="Сравнение плотности алюминия и стали"><span id="density-al" style="--share:34.4%"></span><span id="density-steel" style="--share:100%"></span></div><p>Пластик подходит для кожуха. В осях и опорах нужно проверить износ, ползучесть и посадки. Сталь на всех узлах увеличила бы массу движущихся деталей.</p></div></div><a class="textlink" data-doc="Materials.md" href="./docs/Materials.md">Материалы и альтернативы ↗</a></div></section>
 <section id="comparison" class="section wrap"><div class="section-head"><p class="eyebrow">Сравнение архитектур</p><h2>Подходы к адаптации</h2><p>Потенциальные задачи MORPHIS — сортировка, упаковка, перемещение деталей и учебная робототехника. Сопоставление касается конструкции и принципа действия.</p></div>
-<div class="table-wrap"><table><thead><tr><th>Решение</th><th>Кинематика</th><th>Принцип адаптации</th></tr></thead><tbody id="comparison-body"></tbody></table></div><details class="dossier-details"><summary>Техническое сравнение и первоисточники</summary><div id="dossier-comparison" class="table-wrap"></div></details><a class="textlink" data-doc="Comparison.md" href="./docs/Comparison.md">Сравнительная таблица ↗</a></section>
+<div class="table-wrap"><table><thead><tr><th>Решение</th><th>Кинематика</th><th>Принцип адаптации</th></tr></thead><tbody id="comparison-body"></tbody></table></div><h3>Сопоставить два решения</h3>
+<div class="atlas-controls"><label>Решение A <select id="compare-a"></select></label><label>Решение B <select id="compare-b"></select></label></div>
+<div id="compare-schemes" class="dossier-grid"></div>
+<div id="compare-live" class="table-wrap compare-live"></div>
+<p class="micro">Уставка общей тяги MORPHIS задаётся на приводе. Силу на губках серийных захватов определяют отдельные паспортные испытания.</p>
+<details class="dossier-details"><summary>Техническое сравнение и первоисточники</summary><div id="dossier-comparison" class="table-wrap"></div></details><a class="textlink" data-doc="Comparison.md" href="./docs/Comparison.md">Сравнительная таблица ↗</a></section>
 
 <section id="applications" class="section section-tint"><div class="wrap"><div class="section-head"><h2>Возможности и компромиссы</h2><p>Один привод и рычажный дифференциал уменьшают число активных каналов. Пассивные пальцы могут приспособиться к смещению предмета, но положения шарниров не задаются независимо. Упругий патрон и накладки смягчают контакт, а тензодатчик измеряет общую силу в приводной цепи. Зазоры, трение, нагрев и ресурс остаются предметами проверки.</p></div>
-<figure class="dossier-figure"><img src="./public/dossier/applications.svg" alt="Пять сценариев предполагаемого применения" loading="lazy"></figure><p>При сортировке полезен обхват разной формы. В упаковке важен мягкий контакт, при подаче деталей — повторяемая укладка. На учебном или лабораторном стенде открытая CAD-модель и расчётные траектории позволяют наблюдать работу трения, датчика и дифференциала.</p><div class="local-links"><a class="textlink" data-doc="Advantages_and_Limitations.md" href="./docs/Advantages_and_Limitations.md">Особенности и ограничения ↗</a><a class="textlink" data-doc="Applications.md" href="./docs/Applications.md">Сценарии и необходимые проверки ↗</a></div></div></section>
-<section id="cost" class="section wrap"><div class="section-head"><h2>Смета опытного образца</h2><p>Расчёт в рублях. Закупочные ориентиры и допущения указаны отдельно. Остаток привода у выбранного поставщика нулевой, цену и сроки потребуется уточнить.</p></div><div id="budget-totals" class="budget-totals"></div><figure class="dossier-figure"><img src="./public/dossier/cost-structure.svg" alt="Структура затрат первого образца" loading="lazy"></figure>
+<div class="table-wrap"><table><thead><tr><th>Конструктивное решение</th><th>Практический эффект</th><th>Компромисс</th></tr></thead><tbody>
+<tr><td>Один привод</td><td>Меньше исполнительных узлов и каналов управления</td><td>Шарниры двигаются пассивно, индивидуальной командой их не задать</td></tr>
+<tr><td>Два коромысла</td><td>Свободные ветви продолжают движение после первого контакта</td><td>Важны зазоры, трение и соосность</td></tr>
+<tr><td>Тросовая передача</td><td>Гибко прокладывается между звеньями и корпусом</td><td>Понадобятся регулировка натяжения и контроль износа</td></tr>
+<tr><td>Разъёмный кожух</td><td>Доступ к датчику и соединениям</td><td>Дополнительные винты и стыки</td></tr>
+<tr><td>Мягкие накладки</td><td>Податливый контакт на разных контурах</td><td>Материал зависит от трения, деформации и износа</td></tr>
+<tr><td>Цифровая модель</td><td>Помогает обнаружить часть ошибок до изготовления</td><td>Нужны стендовые проверки нагрузок и ресурса</td></tr>
+</tbody></table></div><figure class="dossier-figure"><img src="./public/dossier/applications.svg" alt="Пять сценариев предполагаемого применения" loading="lazy"></figure><p>При сортировке полезен обхват разной формы. В упаковке важен мягкий контакт, при подаче деталей — повторяемая укладка. На учебном или лабораторном стенде открытая CAD-модель и расчётные траектории позволяют наблюдать работу трения, датчика и дифференциала.</p><div class="local-links"><a class="textlink" data-doc="Advantages_and_Limitations.md" href="./docs/Advantages_and_Limitations.md">Особенности и ограничения ↗</a><a class="textlink" data-doc="Applications.md" href="./docs/Applications.md">Сценарии и необходимые проверки ↗</a></div></div></section>
+<section id="cost" class="section wrap"><div class="section-head"><h2>Смета опытного образца</h2><p>Расчёт в рублях. Закупочные ориентиры и допущения указаны отдельно. Остаток привода у выбранного поставщика нулевой, цену и сроки потребуется уточнить.</p></div><div id="budget-totals" class="budget-totals"></div>
+<form id="cost-calc" class="contents-box cost-calc">
+<h3>Калькулятор стоимости</h3><p>В сценарии одного образца используются исходные единичные расходы. Для количества от двух используется тот же набор оценок мелкой партии, что и для пяти: постоянная цена на экземпляр и отдельная разовая подготовка. Дополнительные скидки от количества не рассчитываются.</p>
+<div class="atlas-controls"><label>Количество <input id="cost-count" type="number" min="1" max="50" step="1" required></label><label>Резерв, % <input id="cost-reserve" type="number" min="0" max="100" step="1" required></label></div>
+<div id="cost-fields" class="atlas-controls"></div><button id="cost-reset" type="button">Сбросить к опубликованным данным</button>
+<p id="cost-mode" class="cost-mode"></p><output id="cost-result" aria-live="polite"></output><p id="cost-breakdown"></p>
+<div class="cost-chart-layout"><div id="cost-chart" aria-label="Статьи расходов"></div><div id="cost-category"></div></div></form>
+<figure class="dossier-figure"><img src="./public/dossier/cost-structure.svg" alt="Структура затрат первого образца" loading="lazy"></figure>
 <details class="dossier-details"><summary>Полная таблица, источники и расходы партии</summary><div id="budget-table" class="table-wrap"></div></details>
 <div class="local-links"><a class="textlink" data-doc="Economics.md" href="./docs/Economics.md">Методика и неопределённости ↗</a><a class="textlink" href="./public/dossier/cost-inputs.csv" download>Исходная таблица CSV ↓</a></div></section>
 <section id="presentation" class="section wrap"><div class="section-head"><h2>Презентация</h2><p id="presentation-status">Конкурсная презентация финальной сборки готовится. После утверждения здесь появятся слайды и PDF.</p></div><div id="presentation-viewer" hidden></div></section>

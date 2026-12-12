@@ -1,126 +1,70 @@
-const get = id => document.getElementById(id);
-const rub = n => n.toLocaleString('ru-RU') + ' ₽';
-function make(tag, text) {
-  const el = document.createElement(tag);
-  if (text !== undefined) el.textContent = text;
-  return el;
-}
-async function json(name) {
-  const res = await fetch('./public/dossier/' + name + '.json');
-  if (!res.ok) throw new Error('Не удалось загрузить данные');
-  return res.json();
-}
-function definition(target, title, rows) {
-  const list = make('dl');
-  for (const [label, value] of rows) list.append(make('dt', label), make('dd', value));
-  target.replaceChildren(make('h4', title), list);
-}
-function table(target, headers, rows) {
-  const result = make('table');
-  const head = result.createTHead().insertRow();
-  for (const name of headers) {
-    const th = make('th', name);
-    th.scope = 'col';
-    head.append(th);
-  }
-  const body = result.createTBody();
-  for (const values of rows) {
-    const row = body.insertRow();
-    for (const value of values) {
-      const cell = row.insertCell();
-      if (value instanceof Node) cell.append(value);
-      else cell.textContent = value;
-    }
-  }
-  target.replaceChildren(result);
-}
-function link(url, label) {
-  const result = make('a', label);
-  result.href = url;
-  return result;
-}
-async function atlas() {
-  const groups = await json('components');
-  const select = get('atlas-select');
-  const picture = get('atlas-picture');
-  const details = get('atlas-detail');
-  const highlight = get('atlas-highlight');
-  const position = group => String(group.position).padStart(2, '0');
-  for (const group of groups) select.add(new Option(position(group) + ' · ' + group.name, group.id));
-  function current() {
-    return groups.find(g=>g.id===select.value);
-  }
-  function show() {
-    const group = current();
-    const index = group.position-1;
-    picture.style.backgroundPosition = (index%5)*25 + '% ' + Math.floor(index/5)*100/3 + '%';
-    picture.setAttribute('aria-label', group.name + ' · отдельный вид и положение в сборке');
-    definition(details, group.name, [
-      ['Количество',group.count],['Расположение',group.location],['Принцип',group.role],
-      ['Параметры',group.spec],['Материал',group.material],['Изготовление',group.process],['Связи',group.links],
-    ]);
-  }
-  function focus(group) {
-    document.dispatchEvent(new CustomEvent('morphis:atlas-show',{detail:{
-      name:group.name, pattern:'^(?:'+group.cad.join('|')+')$', enclosed: ['guard','adapter','fasteners'].includes(group.id),
-    }}));
-  }
-  select.addEventListener('change',show);
-  highlight.addEventListener('click',()=>focus(current()));
-  document.addEventListener('morphis:cad-picked',event=>{
-    const group = groups.find(g=>g.cad.includes(event.detail));
-    if (!group) return;
-    select.value=group.id;
-    show();
-    const card=get('atlas-picked');
-    card.replaceChildren(make('b',group.name),document.createTextNode(' · '+group.role+' '),link('#component-atlas','Открыть паспорт узла ↗'));
-    card.hidden=false;
-  });
-  show();
-}
+import {get,make,json,link,doc,definition,table,decimal} from './dossier-ui.js';
+import {atlas} from './atlas-experience.js';
+import {budget} from './cost-lab.js';
+import {learning,debrief} from './learning.js';
+
 async function materials() {
   const rows=await json('materials');
   const select=get('material-select');
   const target=get('material-detail');
   rows.forEach(([name],i)=>select.add(new Option(name,i)));
+  const texture=['print','brushed','steel','strand','rubber','spring','hose'];
   function show() {
     const [name,where,reason,other,limit,method,color]=rows[+select.value];
     definition(target,name,[['Детали',where],['Свойства',reason],['Альтернатива',other],['Ограничение',limit],['Операция',method]]);
-    const swatch=make('span');
-    swatch.className='material-sample';
-    swatch.setAttribute('aria-hidden','true');
-    swatch.style.backgroundColor=color;
-    target.querySelector('h4').prepend(swatch);
+    const sample=get('material-pattern');
+    sample.dataset.texture=texture[+select.value];
+    sample.style.setProperty('--sample',color);
+    sample.setAttribute('aria-label','Условная фактура · '+name);
+  }
+  const volume=get('density-volume');
+  function changeVolume(){
+    const value=volume.valueAsNumber;
+    get('density-output').textContent=decimal(value,0)+' см³';
+    get('density-al').textContent='Алюминий · '+decimal(value*2.70,1)+' г';
+    get('density-steel').textContent='Сталь · '+decimal(value*7.85,1)+' г';
   }
   select.addEventListener('change',show);
-  show();
+  volume.addEventListener('input',changeVolume);
+  show();changeVolume();
 }
 async function comparison() {
-  const rows=await json('comparison');
+  const [rows,full]=await Promise.all([json('comparison'),json('compare-detail')]);
   table(get('dossier-comparison'),['Решение','Пальцы','Приводы','Адаптация','Компромисс','Отличие'],rows.map(r=>[
     r[6]?link(r[6],r[0]):r[0],...r.slice(1,6),
   ]));
-}
-async function budget() {
-  const [{items,lot,reservePercent},summary]=await Promise.all([json('budget'),json('budget-summary')]);
-  const metrics=[
-    ['Один образец с резервом '+reservePercent+'%',summary.prototype],
-    ['Партия, '+lot+' шт.',summary.lotTotal],
-    ['В партии на один образец',Math.round(summary.lotTotal/lot)],
-  ];
-  for (const [label,value] of metrics) {
-    const cell=make('div');
-    cell.append(make('strong',rub(value)),make('span',label));
-    get('budget-totals').append(cell);
+  const first=get('compare-a'),second=get('compare-b');
+  for(const select of [first,second])full.forEach((r,i)=>select.add(new Option(r[0],i)));
+  second.value='4';
+  const labels=['Пальцы','Архитектура привода','Адаптация','Регулирование силы','Конструкция','Уровень готовности','Назначение','Преимущество','Ограничение','Источник'];
+  const isDoc=s=>s.startsWith('./docs/');
+  const primary=s=>isDoc(s)?doc(s.split('/').at(-1),'Документация ↗'):link(s,'Первоисточник ↗','textlink');
+  function illustrate(device,index){
+    const a=make('figure',undefined,'analogue-scheme');
+    const count=index===7||index===1?2:index===6?1:parseInt(device[1],10);
+    const radial=[0,3,4,5].includes(index), flex=[4,6].includes(index);
+    const strokes=Array.from({length:count},(_,i)=>{
+      const angle=radial?360/count*i:180*i;
+      const contour=flex?'M126 20Q143 32 127 54Q117 62 119 77':'M122 20v25l12 14-8 17';
+      return '<path d="'+contour+'" transform="rotate('+angle+' 126 91)" />';
+    }).join('');
+    // The drawing uses fixed, authored paths and integer angles, never external markup.
+    a.innerHTML='<svg viewBox="0 0 250 180" aria-hidden="true"><circle cx="126" cy="91" r="15" fill="#385766"/><g fill="none" stroke="#e99f72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+strokes+'</g></svg>';
+    a.append(make('figcaption','Условная схема · '+device[0]));
+    return a;
   }
-  table(get('budget-table'),['Статья','Количество','Один образец','Партия за шт.','Разово для партии','Основание'],
-    items.map(([,name,unit,qty,price,series,setup,note,url])=>[
-      name,qty+' '+unit,rub(qty*price),rub(series),rub(setup),url?link(url,note):note,
+  function render(){
+    const a=full[+first.value],b=full[+second.value];
+    get('compare-schemes').replaceChildren(illustrate(a,+first.value),illustrate(b,+second.value));
+    table(get('compare-live'),['Характеристика',a[0],b[0]],labels.map((label,i)=>[
+      label,i===9?primary(a[i+1]):a[i+1],i===9?primary(b[i+1]):b[i+1],
     ]));
+  }
+  first.addEventListener('change',render);second.addEventListener('change',render);render();
 }
-for (const [update,id] of [[atlas,'atlas-detail'],[materials,'material-detail'],[comparison,'dossier-comparison'],[budget,'budget-totals']]) {
-  update().catch(error=>{
+for(const [update,id] of [[atlas,'atlas-detail'],[materials,'material-detail'],[comparison,'compare-live'],[budget,'budget-totals'],[learning,'physics-lab'],[debrief,'audit-live']]){
+  Promise.resolve().then(update).catch(error=>{
     get(id).textContent=error.message;
-    if(id==='atlas-detail') get('atlas-highlight').hidden=true;
+    if(id==='atlas-detail')get('atlas-highlight').hidden=true;
   });
 }

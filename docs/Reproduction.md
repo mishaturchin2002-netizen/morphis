@@ -25,3 +25,5 @@ FreeCAD 1.1 открывает финальный FCStd и STEP напрямую
 ## Публикация PDF
 
 Положите утверждённый PDF и кадры слайдов в `public/presentation/`. Укажите пути `./public/presentation/...` в полях `pdf` и `slides` файла `public/presentation.json`. При пустом списке сайт показывает статус подготовки.
+
+Для получения новых изображений атласа в рабочем каталоге с финальной сеткой выполните `python scripts/atlas_hd.py --source ПУТЬ_К_MORPHIS_FINAL`. Требуются NumPy и Pillow. Скрипт использует `REPORTS/morphis_meshes.json.gz` и экспортирует WebP и белые PNG. Веб-сайт не требует Python после запуска статического сервера.

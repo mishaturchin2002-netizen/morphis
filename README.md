@@ -85,3 +85,10 @@ python -m http.server 8000 --bind 127.0.0.1
 ## English summary
 
 MORPHIS is a digital prototype of a three-finger adaptive gripper. One actuator drives two differential levers and three tendon branches. The website includes seven animated 3D scenes, force calculators, and the CAD and calculation archive. Published holding forces are computed estimates. Physical validation is pending.
+
+## Быстрый старт для эксперта
+
+- [Демонстрация](https://mishaturchin2002-netizen.github.io/morphis/#expert) — переходы к семи сценам, передаче и расчётам.
+- [Атлас компонентов](https://mishaturchin2002-netizen.github.io/morphis/#component-atlas) — ракурс из CAD, положение в сборке, поиск и ссылка на позицию. Выбор детали в 3D показывает её паспорт.
+- [Экономический калькулятор](https://mishaturchin2002-netizen.github.io/morphis/#cost-calc) — опубликованные сценарии и собственные параметры. [Таблица затрат и методика](docs/Economics.md).
+- Работает при запуске обычным статическим HTTP-сервером из корня репозитория. Сборщик и установка JavaScript-пакетов не требуются. Проверьте поддержку WebGL для интерактивных сцен.
