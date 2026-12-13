@@ -135,13 +135,13 @@ force.innerHTML = `<label class="demo-control">Трение μ <input id="demo-m
 <label class="demo-control">Суммарное прижатие ΣN <input id="demo-normal" type="range" min="0" max="40" step=".1" value="12"><output for="demo-normal"></output></label>
 <svg class="demo-svg" role="img" aria-label="Две условные накладки, нормальные реакции, трение и вес" viewBox="0 0 440 208">
 <defs><marker id="force-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
-<path d="M 105 80 h 30 v 76 h -30 z M 305 80 h 30 v 76 h -30 z" fill="#536e82"/>
-<rect x="152" y="64" width="136" height="101" rx="33" fill="#28485b" stroke="#acd8ec"/>
+<path d="M 105 80 h 30 v 76 h -30 z M 305 80 h 30 v 76 h -30 z" fill="#a4bfb1"/>
+<rect x="152" y="64" width="136" height="101" rx="33" fill="#dce5e0" stroke="#183e3b"/>
 <g fill="none" stroke-width="3" marker-end="url(#force-arrow)">
-<path d="M 95 114 h 82 M 345 114 h -82" stroke="#acd8ec"/>
-<path d="M 220 120 v 71" stroke="#ffa77a"/>
-<path id="friction-arrows" stroke="#acd8ec"/>
-</g><g fill="#eef5f8" font-size="15"><text x="89" y="100">N</text><text x="340" y="100">N</text><text x="231" y="186">mg</text><text x="35" y="29">↑ Предел трения</text></g>
+<path d="M 95 114 h 82 M 345 114 h -82" stroke="#183e3b"/>
+<path d="M 220 120 v 71" stroke="#a05329"/>
+<path id="friction-arrows" stroke="#183e3b"/>
+</g><g fill="#24302d" font-size="15"><text x="89" y="100">N</text><text x="340" y="100">N</text><text x="231" y="186">mg</text><text x="35" y="29">↑ Предел трения</text></g>
 </svg><p id="demo-forces" aria-live="polite"></p>
 <small>Учебная схема: горизонтальные реакции, подъём с ускорением 0,5 м/с², коэффициент запаса 1,5. ΣN — сумма сил на накладках, не усилие привода. Реальные точки MORPHIS — в калькуляторе бутылки выше.</small>`;
 const forceInputs = ['demo-mu', 'demo-mass', 'demo-normal'].map(get);
@@ -167,9 +167,9 @@ const diff = get('differential-demo');
 diff.innerHTML = `<label class="demo-control">Средний ход u <input type="range" min="0" max="12" step=".1" value="4"></label>
 <label>Остановить ветвь <select><option value="-1">Свободный ход</option><option value="0">Палец 1</option><option value="1">Палец 2</option><option value="2">Палец 3</option></select></label>
 <svg class="demo-svg" role="img" aria-label="Две ступени дифференциала и три тросовые ветви" viewBox="0 0 440 208">
-<g stroke="#acd8ec" fill="none" stroke-width="2"><path id="lever-1"/><path id="lever-2"/><path id="branches"/></g>
-<g fill="#ffa77a"><circle cx="197" cy="67" r="5"/><circle cx="299" cy="118" r="5"/></g>
-<g fill="#eef5f8" font-size="15"><text x="121" y="52">44 мм</text><text x="219" y="52">22 мм</text><text x="231" y="103">29 мм</text><text x="321" y="103">29 мм</text><text x="62" y="191">№ 2</text><text x="218" y="191">№ 1</text><text x="361" y="191">№ 3</text></g>
+<g stroke="#183e3b" fill="none" stroke-width="2"><path id="lever-1"/><path id="lever-2"/><path id="branches"/></g>
+<g fill="#a05329"><circle cx="197" cy="67" r="5"/><circle cx="299" cy="118" r="5"/></g>
+<g fill="#24302d" font-size="15"><text x="121" y="52">44 мм</text><text x="219" y="52">22 мм</text><text x="231" y="103">29 мм</text><text x="321" y="103">29 мм</text><text x="62" y="191">№ 2</text><text x="218" y="191">№ 1</text><text x="361" y="191">№ 3</text></g>
 </svg><p aria-live="polite"></p><p>Упрощённая кинематика при равном ходе свободных ветвей. Схема исключает трение, люфт и деформации.</p>`;
 const range = diff.querySelector('input');
 const blocked = diff.querySelector('select');
@@ -192,48 +192,3 @@ const projectDocs = 'https://github.com/mishaturchin2002-netizen/morphis/blob/ma
 for (const link of document.querySelectorAll('[data-doc]')) {
   if (location.hostname.endsWith('.github.io')) link.href = projectDocs + link.dataset.doc;
 }
-
-async function presentation() {
-  const response = await fetch('./public/presentation.json');
-  if (!response.ok) return;
-  const {slides, pdf} = await response.json();
-  if (!slides?.length || !pdf) return;
-  const viewer = get('presentation-viewer');
-  const image = new Image();
-  const controls = document.createElement('div');
-  controls.className = 'presentation-controls';
-  const previous = document.createElement('button');
-  previous.textContent = 'Назад';
-  const next = document.createElement('button');
-  next.textContent = 'Вперёд';
-  const count = document.createElement('output');
-  count.setAttribute('aria-live','polite');
-  const fullscreen = document.createElement('button');
-  fullscreen.textContent = 'Во весь экран';
-  fullscreen.hidden = !viewer.requestFullscreen;
-  fullscreen.addEventListener('click', () => {
-    const change = document.fullscreenElement ? document.exitFullscreen() : viewer.requestFullscreen();
-    change.catch(() => { count.textContent = 'Полноэкранный режим недоступен.'; });
-  });
-  const download = document.createElement('a');
-  download.href = pdf;
-  download.download = '';
-  download.className = 'textlink';
-  download.textContent = 'Скачать PDF ↓';
-  let index = 0;
-  function draw() {
-    image.src = slides[index];
-    image.alt = 'Слайд ' + (index+1);
-    count.value = (index+1) + ' / ' + slides.length;
-    previous.disabled = index === 0;
-    next.disabled = index === slides.length-1;
-  }
-  previous.addEventListener('click', () => { index--; draw(); });
-  next.addEventListener('click', () => { index++; draw(); });
-  controls.append(previous,count,next,fullscreen,download);
-  viewer.append(image,controls);
-  draw();
-  viewer.hidden = false;
-  get('presentation-status').hidden = true;
-}
-presentation().catch(() => {});

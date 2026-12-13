@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Инженерный цифровой прототип адаптивного трёхпальцевого захвата. Интерактивная модель, кинематика и расчёты.">
-<meta name="theme-color" content="#0e1924">
-<title>MORPHIS — адаптивный универсальный захват</title>
+<meta name="theme-color" content="#183E3B">
+<title>МОРФИС — универсальный адаптивный захват</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="MORPHIS · Адаптивный универсальный захват">
+<meta property="og:title" content="МОРФИС · Универсальный адаптивный захват">
 <meta property="og:description" content="Интерактивная сборка, физика захвата, расчётные данные и CAD-модели.">
-<meta property="og:image" content="https://mishaturchin2002-netizen.github.io/morphis/public/blueprint/open-graph.jpg">
+<meta property="og:image" content="https://mishaturchin2002-netizen.github.io/morphis/public/titanium/open-graph.png">
 <meta property="og:url" content="https://mishaturchin2002-netizen.github.io/morphis/">
-<link rel="icon" href="./public/blueprint/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="./public/blueprint/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./public/blueprint/apple-touch-icon.png">
+<link rel="icon" href="./public/titanium/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./public/titanium/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./public/titanium/logo-512.png">
 <link rel="stylesheet" href="./src/site.css">
 <link rel="stylesheet" href="./src/blueprint.css">
 <script type="module" src="./src/engineering.js"></script>
 <link rel="stylesheet" href="./src/dossier.css">
+<link rel="stylesheet" href="./src/titanium.css">
 <script type="module" src="./src/dossier.js"></script>
 
 <script type="importmap">{"imports":{"three":"./public/vendor/three/three.module.js"}}</script>
@@ -25,25 +26,24 @@
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
-<header class="header"><div class="wrap bar"><a class="brand" href="#main" aria-label="MORPHIS, начало"><img src="./public/blueprint/logo.svg" width="34" height="34" alt=""> MORPHIS</a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav">Разделы</button><nav id="nav" aria-label="Основная навигация">
+<header class="header"><div class="wrap bar"><a class="brand" href="#main" aria-label="MORPHIS, начало"><img src="./public/titanium/logo-light.svg" width="34" height="34" alt=""> МОРФИС</a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav">Разделы</button><nav id="nav" aria-label="Основная навигация">
 <a href="#about">Проект</a><a href="#mechanism">Конструкция</a><a href="#viewer">3D и видео</a>
 <a href="#expert">Демонстрация</a><a href="#engineering">Физика</a><a href="#production">Производство</a><a href="#cost">Экономика</a>
-<a href="#downloads">Документы</a><a href="#presentation">Презентация</a>
+<a href="#downloads">Документы</a>
 <a href="https://github.com/mishaturchin2002-netizen/morphis">GitHub ↗</a></nav></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-layout">
 <div class="hero-copy">
 <p class="eyebrow">Время инженеров · 2026</p>
-<p class="hero-name">MORPHIS</p>
-<h1 id="hero-title">Адаптивный<br>универсальный<br>захват</h1>
+<h1 id="hero-title">МОРФИС</h1>
+<p class="hero-subtitle">Универсальный адаптивный захват</p>
 <p class="lead">Один привод распределяет ход между тремя пальцами. Когда один касается предмета, остальные продолжают движение и подстраиваются под его форму.</p>
 <div class="actions"><a class="button primary" href="#viewer">Исследовать в 3D <span aria-hidden="true">↗</span></a><a class="button" href="#research">Сравнить ревизии</a></div>
 <a class="projection-preview" href="./public/blueprint/front.webp"><img src="./public/blueprint/front.webp" alt="Вид спереди, ширина 204,81 мм, высота 341,03 мм" width="800" height="700"><span>Габариты открытой сборки <b>204,81 × 192,58 × 341,03 мм</b></span></a>
 </div>
-<figure class="hero-figure"><div class="gridfield"></div><img src="./public/blueprint/exploded.webp" alt="Разнесённая сервисная сборка реальной модели MORPHIS_FINAL" fetchpriority="high" width="1100" height="619">
-<div class="assembly-labels" aria-hidden="true"><span>Монтажный адаптер</span><span>Съёмный кожух</span><span>Двухзвенные пальцы</span></div>
-<figcaption><span>Сервисная разнесённая сборка</span><span>MORPHIS_FINAL</span></figcaption></figure>
+<figure class="hero-figure"><div class="gridfield"></div><img src="./public/titanium/model.webp" alt="Финальная сборка универсального адаптивного захвата МОРФИС" fetchpriority="high" width="1120" height="1920">
+<figcaption><span>Финальная сборка</span><span>Цифровой прототип</span></figcaption></figure>
 </div>
 <div class="wrap specs"><div><b>3</b><span>пальца через 120°</span></div><div><b>6</b><span>пассивных шарниров</span></div><div><b>1</b><span>линейный привод</span></div><div><b>2</b><span>коромысла</span></div><div><b>5</b><span>сценариев захвата</span></div></div>
 </section>
@@ -207,10 +207,8 @@
 <figure class="dossier-figure"><img src="./public/dossier/cost-structure.svg" alt="Структура затрат первого образца" loading="lazy"></figure>
 <details class="dossier-details"><summary>Полная таблица, источники и расходы партии</summary><div id="budget-table" class="table-wrap"></div></details>
 <div class="local-links"><a class="textlink" data-doc="Economics.md" href="./docs/Economics.md">Методика и неопределённости ↗</a><a class="textlink" href="./public/dossier/cost-inputs.csv" download>Исходная таблица CSV ↓</a></div></section>
-<section id="presentation" class="section wrap"><div class="section-head"><h2>Презентация</h2><p id="presentation-status">Конкурсная презентация финальной сборки готовится. После утверждения здесь появятся слайды и PDF.</p></div><div id="presentation-viewer" hidden></div></section>
-
-<section id="downloads" class="section section-tint"><div class="wrap"><div class="section-head"><p class="eyebrow">Документация</p><h2>Файлы проекта</h2><p>Инженерная основа соответствует MORPHIS_FINAL. Конкурсная презентация будет добавлена после утверждения.</p></div><p><a class="textlink" data-doc="Index.md" href="./docs/Index.md">Оглавление инженерной документации ↗</a></p><div id="file-list" class="file-list"></div></div></section>
+<section id="downloads" class="section section-tint"><div class="wrap"><div class="section-head"><p class="eyebrow">Документация</p><h2>Файлы проекта</h2><p>Инженерная основа соответствует MORPHIS_FINAL.</p></div><p><a class="textlink" data-doc="Index.md" href="./docs/Index.md">Оглавление инженерной документации ↗</a></p><div id="file-list" class="file-list"></div></div></section>
 </main>
-<footer class="footer" id="repository"><div class="wrap footer-grid"><div><a class="brand" href="#main"><img src="./public/blueprint/logo.svg" width="34" height="34" alt=""> MORPHIS</a><p>Команда «Физика головного мозга»<br>МАОУ «СОШ №40»</p></div><div><strong>Время инженеров — 2026</strong><p>Машиностроение и технологии<br>Кейс «Универсальный захват»</p></div><div><strong>Репозиторий</strong><p id="repo-state">Локальная версия сайта. Ссылка на репозиторий появится после публикации.</p></div></div></footer>
+<footer class="footer" id="repository"><div class="wrap footer-grid"><div><a class="brand" href="#main"><img src="./public/titanium/logo-light.svg" width="34" height="34" alt=""> МОРФИС</a><p>Команда «Физика головного мозга»<br>МАОУ «СОШ №40»</p></div><div><strong>Время инженеров — 2026</strong><p>Передовые технологии в машиностроении<br>Кейс «Универсальный захват»</p></div><div><strong>Репозиторий</strong><p id="repo-state"><a class="textlink" href="https://github.com/mishaturchin2002-netizen/morphis">mishaturchin2002-netizen/morphis ↗</a></p></div></div></footer>
 </body></html>
 

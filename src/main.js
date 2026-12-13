@@ -204,14 +204,14 @@ async function calculator(){
     const x=i=>68+i*(445/(rows.length-1));
     const y=v=>182-155*v/top;
     for(const value of [0,top/2,top]){
-      svg.append(plot('line',{x1:46,x2:535,y1:y(value),y2:y(value),stroke:'#536271'}));
-      svg.append(plot('text',{x:8,y:y(value)+4,fill:'#b0bdc9','font-size':14},fmt(value,0)));
+      svg.append(plot('line',{x1:46,x2:535,y1:y(value),y2:y(value),stroke:'#8ba698'}));
+      svg.append(plot('text',{x:8,y:y(value)+4,fill:'#445b53','font-size':14},fmt(value,0)));
     }
-    svg.append(plot('line',{x1:46,x2:535,y1:y(requirement),y2:y(requirement),stroke:'#f2f2f2','stroke-dasharray':'5 6'}));
+    svg.append(plot('line',{x1:46,x2:535,y1:y(requirement),y2:y(requirement),stroke:'#42776d','stroke-dasharray':'5 6'}));
     rows.forEach((r,i)=>{
-      svg.append(plot('line',{x1:x(i),x2:x(i),y1:y(0),y2:y(r.capacity),stroke:r===row?'#ed9259':'#8797a8','stroke-width':r===row?12:7}));
-      svg.append(plot('circle',{cx:x(i),cy:y(r.capacity),r:5,fill:'#f0f2f4'}));
-      svg.append(plot('text',{x:x(i),y:206,'text-anchor':'middle',fill:'#b0bdc9','font-size':15},fmt(r.mu)));
+      svg.append(plot('line',{x1:x(i),x2:x(i),y1:y(0),y2:y(r.capacity),stroke:r===row?'#b36735':'#42776d','stroke-width':r===row?12:7}));
+      svg.append(plot('circle',{cx:x(i),cy:y(r.capacity),r:5,fill:'#183e3b'}));
+      svg.append(plot('text',{x:x(i),y:206,'text-anchor':'middle',fill:'#445b53','font-size':15},fmt(r.mu)));
     });
   }
   mu.addEventListener('change',draw);eta.addEventListener('change',draw);draw();

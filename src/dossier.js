@@ -49,7 +49,7 @@ async function comparison() {
       return '<path d="'+contour+'" transform="rotate('+angle+' 126 91)" />';
     }).join('');
     // The drawing uses fixed, authored paths and integer angles, never external markup.
-    a.innerHTML='<svg viewBox="0 0 250 180" aria-hidden="true"><circle cx="126" cy="91" r="15" fill="#385766"/><g fill="none" stroke="#e99f72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+strokes+'</g></svg>';
+    a.innerHTML='<svg viewBox="0 0 250 180" aria-hidden="true"><circle cx="126" cy="91" r="15" fill="#42776d"/><g fill="none" stroke="#884723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+strokes+'</g></svg>';
     a.append(make('figcaption','Условная схема · '+device[0]));
     return a;
   }
